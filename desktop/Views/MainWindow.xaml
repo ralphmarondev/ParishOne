@@ -88,13 +88,29 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Margin="16,0">
-                    <Button Content="Dashboard" Style="{StaticResource NavigationButton}" />
+                    <Button
+                        x:Name="DashboardBtn"
+                        Click="DashboardBtn_Click"
+                        Content="Dashboard"
+                        Style="{StaticResource NavigationButton}" />
 
-                    <Button Content="Parishioners" Style="{StaticResource NavigationButton}" />
+                    <Button
+                        x:Name="ParishionersBtn"
+                        Click="ParishionersBtn_Click"
+                        Content="Parishioners"
+                        Style="{StaticResource NavigationButton}" />
 
-                    <Button Content="Scheduling" Style="{StaticResource NavigationButton}" />
+                    <Button
+                        x:Name="SchedulingBtn"
+                        Click="SchedulingBtn_Click"
+                        Content="Scheduling"
+                        Style="{StaticResource NavigationButton}" />
 
-                    <Button Content="Reports" Style="{StaticResource NavigationButton}" />
+                    <Button
+                        x:Name="ReportsBtn"
+                        Click="ReportsBtn_Click"
+                        Content="Reports"
+                        Style="{StaticResource NavigationButton}" />
                 </StackPanel>
 
                 <!--  Sidebar Footer  -->
@@ -104,7 +120,11 @@
                         Margin="0,0,0,18"
                         Background="#E06618" />
 
-                    <Button Content="Settings" Style="{StaticResource NavigationButton}" />
+                    <Button
+                        x:Name="SettingsBtn"
+                        Click="SettingsBtn_Click"
+                        Content="Settings"
+                        Style="{StaticResource NavigationButton}" />
 
                     <TextBlock
                         Margin="12,15,0,0"

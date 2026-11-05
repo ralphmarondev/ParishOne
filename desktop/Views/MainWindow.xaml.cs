@@ -18,5 +18,30 @@ namespace ParishOne.Views
             this.username = username;
             MainFrame.Navigate(new DashboardPage());
         }
+
+        private void DashboardBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new DashboardPage());
+        }
+
+        private void ParishionersBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new ParishionersPage());
+        }
+
+        private void SchedulingBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new SchedulingPage());
+        }
+
+        private void ReportsBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new ReportPage());
+        }
+
+        private void SettingsBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new SettingPage());
+        }
     }
 }
