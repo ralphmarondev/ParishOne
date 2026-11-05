@@ -1,0 +1,36 @@
+﻿<Window
+    x:Class="ParishOne.Views.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:ParishOne.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="LoginWindow"
+    Width="800"
+    Height="500"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid>
+        <StackPanel
+            Width="400"
+            Margin="20"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center">
+            <Label Margin="0,0,0,10" Style="{StaticResource LabelHeader}">Welcome Back!</Label>
+
+            <Label Style="{StaticResource LabelSpan}">Username:</Label>
+            <TextBox x:Name="UsernameTB" Style="{StaticResource TextBoxPrimary}" />
+
+            <Label Margin="0,5,0,0" Style="{StaticResource LabelSpan}">Password:</Label>
+            <PasswordBox x:Name="PasswordTB" Style="{StaticResource PasswordBoxPrimary}" />
+
+            <Button
+                x:Name="LoginBtn"
+                Margin="5,20,5,0"
+                Click="LoginBtn_Click"
+                Style="{StaticResource ButtonPrimary}">
+                Login
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
