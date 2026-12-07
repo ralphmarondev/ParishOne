@@ -93,7 +93,6 @@
                         Click="DashboardBtn_Click"
                         Content="Dashboard"
                         Style="{StaticResource NavigationButton}" />
-
                     <Button
                         x:Name="ParishionersBtn"
                         Click="ParishionersBtn_Click"

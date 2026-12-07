@@ -8,6 +8,7 @@
     Title="SchedulingPage"
     d:DesignHeight="450"
     d:DesignWidth="800"
+    Background="#FFF8F0"
     mc:Ignorable="d">
     <Grid>
         <Label Content="Scheduling" />
