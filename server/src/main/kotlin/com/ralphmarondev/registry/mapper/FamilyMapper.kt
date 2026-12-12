@@ -9,7 +9,7 @@ fun Family.toResponse(): FamilyResponse {
         code = code,
         name = name,
         blockNumber = blockNumber,
-        barangay = barangay.name,
+        barangay = barangay,
         city = city,
         province = province,
         landline = landline,
