@@ -2,24 +2,41 @@
 import {ref} from 'vue'
 import {useRouter} from 'vue-router'
 import {useAuthStore} from '@/stores/auth.ts'
+import axiosInstance from '@/axiosInstance.ts'
 
 const username = ref('')
 const password = ref('')
 const errorMessage = ref('')
-const isError = ref(false)
 const isLoggingIn = ref(false)
 
 const authStore = useAuthStore()
 const router = useRouter()
 
-const login = async () => {
+async function login() {
 	if (isLoggingIn.value) return
 
 	isLoggingIn.value = true
-	isError.value = false
 	errorMessage.value = ''
+	let loggedIn = false
 
-	await router.push({name: 'dashboard'})
+	try {
+		const response = await axiosInstance.post('/account/login/', {
+			username: username.value.trim(),
+			password: password.value.trim()
+		})
+		const {accessToken, refreshToken, id, role} = response.data
+		authStore.setTokens(accessToken, refreshToken)
+		authStore.setAccount({id: Number(id), username: username.value.trim(), role: role})
+		loggedIn = true
+	} catch (e: any) {
+		errorMessage.value = e.response?.data?.message ?? 'Login failed. Please try again later.'
+	} finally {
+		isLoggingIn.value = false
+	}
+
+	if (loggedIn) {
+		await router.push({name: 'dashboard'})
+	}
 }
 </script>
 
@@ -40,7 +57,7 @@ const login = async () => {
 				</div>
 
 				<!-- Error Alert -->
-				<div v-if="isError" class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+				<div v-if="errorMessage" class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
 					{{ errorMessage }}
 				</div>
 
