@@ -23,7 +23,7 @@ const userInitials = computed(() => {
 			.toUpperCase()
 			.slice(0, 2)
 })
-const userRole = computed(() => authStore.account?.role.name ?? '')
+const userRole = computed(() => authStore.account?.role ?? '')
 
 const toggleDropdown = () => {
 	isDropdownOpen.value = !isDropdownOpen.value

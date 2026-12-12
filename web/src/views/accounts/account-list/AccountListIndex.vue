@@ -33,7 +33,7 @@ const filteredAccounts = computed(() => {
 
 	if (selectedRole.value) {
 		filtered = filtered.filter(item =>
-				item.role.name.toLowerCase() === selectedRole.value.toLowerCase()
+				item.role.toLowerCase() === selectedRole.value.toLowerCase()
 		)
 	}
 
@@ -163,7 +163,6 @@ onMounted(() => {
 						<thead class="bg-emerald-50 border-b border-emerald-100">
 						<tr>
 							<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Username</th>
-							<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Email</th>
 							<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Role</th>
 							<th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">Actions</th>
 						</tr>
@@ -189,13 +188,10 @@ onMounted(() => {
 							<td class="px-4 py-3 text-sm text-gray-800 font-medium ">
 								{{ account.username }}
 							</td>
-							<td class="px-4 py-3 text-sm text-gray-700 font-medium">
-								{{ account.email || 'No email provided.' }}
-							</td>
 							<td class="px-4 py-3 text-sm">
                 <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium"
-                      :class="getStatusBadgeClass(account.role.name)">
-                  {{ account.role.name }}
+                      :class="getStatusBadgeClass(account.role)">
+                  {{ account.role }}
                 </span>
 							</td>
 							<td class="px-4 py-3">
