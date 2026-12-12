@@ -7,56 +7,56 @@ const router = createRouter({
 		{
 			path: '/',
 			name: 'welcome',
-			meta: {title: 'Welcome'},
-			component: () => import('@/views/welcome/WelcomeIndex.vue')
+			component: () => import('@/views/welcome/WelcomeIndex.vue'),
+			meta: {title: 'Welcome'}
 		},
 		{
 			path: '/login',
 			name: 'login',
-			meta: {title: 'Login'},
-			component: () => import('@/views/auth/login/LoginIndex.vue')
+			component: () => import('@/views/auth/login/LoginIndex.vue'),
+			meta: {title: 'Login'}
 		},
 		{
 			path: '/dashboard',
 			name: 'dashboard',
-			meta: {requiresAuth: true, title: 'Dashboard'},
-			component: () => import('@/views/dashboard/DashboardIndex.vue')
+			component: () => import('@/views/dashboard/DashboardIndex.vue'),
+			meta: {requiresAuth: true, title: 'Dashboard'}
 		},
 		{
 			path: '/families',
 			name: 'families',
-			meta: {requiresAuth: true, title: 'Families'},
-			component: () => import('@/views/families/FamiliesIndex.vue')
+			component: () => import('@/views/families/FamiliesIndex.vue'),
+			meta: {requiresAuth: true, title: 'Families'}
 		},
 		{
 			path: '/members',
 			name: 'members',
-			meta: {requiresAuth: true, title: 'Members'},
-			component: () => import('@/views/members/MembersIndex.vue')
+			component: () => import('@/views/members/MembersIndex.vue'),
+			meta: {requiresAuth: true, title: 'Members'}
 		},
 		{
 			path: '/reports',
 			name: 'reports',
-			meta: {requiresAuth: true, title: 'Reports'},
-			component: () => import('@/views/reports/ReportsIndex.vue')
+			component: () => import('@/views/reports/ReportsIndex.vue'),
+			meta: {requiresAuth: true, title: 'Reports'}
 		},
 		{
 			path: '/accounts',
 			name: 'accounts',
-			meta: {requiresAuth: true, title: 'Accounts'},
-			component: () => import('@/views/accounts/account-list/AccountListIndex.vue')
+			component: () => import('@/views/accounts/account-list/AccountListIndex.vue'),
+			meta: {requiresAuth: true, title: 'Accounts'}
 		},
 		{
 			path: '/profile',
 			name: 'profile',
-			meta: {requiresAuth: true, title: 'Profile'},
-			component: () => import('@/views/profile/ProfileIndex.vue')
+			component: () => import('@/views/profile/ProfileIndex.vue'),
+			meta: {requiresAuth: true, title: 'Profile'}
 		},
 		{
 			path: '/settings',
 			name: 'settings',
-			meta: {requiresAuth: true, title: 'Settings'},
-			component: () => import('@/views/settings/SettingsIndex.vue')
+			component: () => import('@/views/settings/SettingsIndex.vue'),
+			meta: {requiresAuth: true, title: 'Settings'}
 		},
 		{
 			path: '/:pathMatch(.*)*',
@@ -64,10 +64,19 @@ const router = createRouter({
 			component: () => import('@/views/errors/NotFound.vue'),
 			meta: {title: 'Page Not Found'}
 		}
-	]
+	],
+	scrollBehavior(to) {
+		if (to.hash) {
+			return {
+				el: to.hash,
+				behavior: 'smooth'
+			}
+		}
+		return {top: 0}
+	}
 })
 
-router.beforeEach((to) => {
+router.beforeEach((to, _, next) => {
 	const authStore = useAuthStore()
 	authStore.loadTokens()
 
@@ -75,7 +84,8 @@ router.beforeEach((to) => {
 		return {name: 'login'}
 	}
 
-	document.title = `${to.meta.title ?? 'Registry'} | Registry`
+	document.title = `${to.meta.title ?? 'Welcome'} | Parish One`
+	next()
 })
 
 export default router
