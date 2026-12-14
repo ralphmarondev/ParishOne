@@ -3,7 +3,6 @@ package com.ralphmarondev.registry.service
 import com.ralphmarondev.registry.dto.FamilyRequest
 import com.ralphmarondev.registry.dto.FamilyResponse
 import com.ralphmarondev.registry.entity.Family
-import com.ralphmarondev.registry.exception.ResourceAlreadyExistsException
 import com.ralphmarondev.registry.exception.ResourceNotFoundException
 import com.ralphmarondev.registry.mapper.toResponse
 import com.ralphmarondev.registry.repository.FamilyRepository
@@ -37,14 +36,8 @@ class FamilyService(
     }
 
     fun create(request: FamilyRequest): FamilyResponse {
-        val existingFamily = familyRepository.findByCode(request.code)
-
-        if (existingFamily != null && !existingFamily.isDeleted) {
-            throw ResourceNotFoundException("Family not found.")
-        }
-
         val familyEntity = Family(
-            code = request.code,
+            code = generateFamilyCode(),
             name = request.name,
             blockNumber = request.blockNumber,
             barangay = request.barangay,
@@ -62,17 +55,7 @@ class FamilyService(
             .filter { !it.isDeleted }
             .orElseThrow { RuntimeException("Family not found.") }
 
-        val existingWithCode = familyRepository.findByCode(request.code)
-
-        if (existingFamily.code != request.code &&
-            existingWithCode != null &&
-            !existingWithCode.isDeleted
-        ) {
-            throw ResourceAlreadyExistsException("Family code '${request.code}' already exists.")
-        }
-
         val updatedFamily = existingFamily.copy(
-            code = request.code,
             name = request.name,
             blockNumber = request.blockNumber,
             barangay = request.barangay,
@@ -96,5 +79,16 @@ class FamilyService(
         )
 
         familyRepository.save(deletedFamily)
+    }
+
+    private fun generateFamilyCode(): String {
+        val lastFamily = familyRepository.findFirstByCodeStartingWithOrderByCodeDesc("FAM-")
+
+        val nextNumber = lastFamily?.code
+            ?.substringAfter("FAM-")
+            ?.toIntOrNull()
+            ?.plus(1) ?: 1
+
+        return "FAM-${nextNumber.toString().padStart(5, '0')}"
     }
 }

@@ -4,7 +4,6 @@ import com.ralphmarondev.registry.enums.Barangay
 import java.time.LocalDateTime
 
 data class FamilyRequest(
-    val code: String,
     val name: String,
     val blockNumber: String,
     val barangay: Barangay,
