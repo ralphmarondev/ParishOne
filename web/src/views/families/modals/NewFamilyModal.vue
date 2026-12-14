@@ -94,7 +94,6 @@ async function handleSubmit() {
 	const family = familyForm.value
 
 	try {
-		console.log(`Family: ${family}`)
 		await axiosInstance.post('family/', {
 			name: family.name,
 			blockNumber: family.blockNumber,
@@ -158,6 +157,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 						Create New Family
 					</h4>
 					<button
+							type="button"
 							@click="handleClose"
 							:disabled="isSubmitting"
 							class="px-2 py-1 hover:bg-gray-100 rounded-lg transition-colors text-gray-500 hover:text-gray-700 disabled:opacity-50">
@@ -289,6 +289,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 						<div class="w-full"></div>
 						<div class="w-full flex items-center justify-end gap-2 sm:gap-3">
 							<button
+									type="button"
 									@click="handleClose"
 									:disabled="isSubmitting"
 									class="hidden sm:inline-block px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50">
