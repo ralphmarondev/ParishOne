@@ -27,6 +27,16 @@ const userInitials = computed(() => {
 })
 const userRole = computed(() => authStore.account?.role ?? '')
 
+function navigateToProfile() {
+	layoutStore.setCurrentPage('Profile')
+	closeDropdown()
+}
+
+function navigateToSettings() {
+	layoutStore.setCurrentPage('Settings')
+	closeDropdown()
+}
+
 const toggleDropdown = () => {
 	isDropdownOpen.value = !isDropdownOpen.value
 }
@@ -68,7 +78,7 @@ onUnmounted(() => {
 			</button>
 			<h1 class="text-lg font-semibold text-gray-800">
 				<!-- Page title can go here -->
-				<span>{{ layoutStore.currentPage}}</span>
+				<span>{{ layoutStore.currentPage }}</span>
 			</h1>
 		</div>
 
@@ -111,14 +121,14 @@ onUnmounted(() => {
 					<RouterLink
 							to="/profile"
 							class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition"
-							@click="closeDropdown">
+							@click="navigateToProfile">
 						<i class="bx bx-user text-lg"></i>
 						Profile
 					</RouterLink>
 					<RouterLink
 							to="/settings"
 							class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition"
-							@click="closeDropdown">
+							@click="navigateToSettings">
 						<i class="bx bx-cog text-lg"></i>
 						Settings
 					</RouterLink>
