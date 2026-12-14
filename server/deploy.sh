@@ -1,4 +1,4 @@
-docker build -t parish-one
+docker build -t parish-one .
 docker images
 
 sleep 2
