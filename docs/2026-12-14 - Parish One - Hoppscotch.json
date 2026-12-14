@@ -1,0 +1,343 @@
+{
+  "v": 12,
+  "name": "Parish One",
+  "folders": [
+    {
+      "v": 12,
+      "name": "roles",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "role-list",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>role/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDUyNDk0LCJleHAiOjE3OTcwNTYwOTR9.NP8eRI3ryFPTDEDfYdRQrBmp1UTMNaebJaSTZtTQKwo",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "account",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "login",
+          "method": "POST",
+          "endpoint": "<<BASE_URL>>account/login/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "inherit",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"username\": \"admin\",\n  \"password\": \"adminnimda\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "register",
+          "method": "POST",
+          "endpoint": "<<BASE_URL>>account/register/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDUyNDk0LCJleHAiOjE3OTcwNTYwOTR9.NP8eRI3ryFPTDEDfYdRQrBmp1UTMNaebJaSTZtTQKwo",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"username\": \"staff\",\n  \"password\": \"staff123\",\n  \"roleId\": 2\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "account-list",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>account/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDUyNDk0LCJleHAiOjE3OTcwNTYwOTR9.NP8eRI3ryFPTDEDfYdRQrBmp1UTMNaebJaSTZtTQKwo",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "account-detail",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>account/2/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDU2ODEyLCJleHAiOjE3OTcwNjA0MTJ9.zu0lABQ55xuBzLf6H2he4jBmCKwkWygRwcFqSUxmXZ4",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "family",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "family-list",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>family/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MjE4MDQxLCJleHAiOjE3OTcyMjE2NDF9.b0fCY0ePofHhhB-LgMUQhMQk7p7IkCPicNPit9YxH8U",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": ""
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "family-create",
+          "method": "POST",
+          "endpoint": "<<BASE_URL>>family/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MjE4MDQxLCJleHAiOjE3OTcyMjE2NDF9.b0fCY0ePofHhhB-LgMUQhMQk7p7IkCPicNPit9YxH8U",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"code\": \"FAM-0001\",\n  \"name\": \"Eda\",\n  \"blockNumber\": \"Purok 1\",\n  \"barangay\": \"MalubibitNorte\",\n  \"city\": \"Flora\",\n  \"province\": \"Apayao\",\n  \"landline\": \"111-222-333\",\n  \"householdNumber\": \"937\"\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "family-detail",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>family/1/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDUyNDk0LCJleHAiOjE3OTcwNTYwOTR9.NP8eRI3ryFPTDEDfYdRQrBmp1UTMNaebJaSTZtTQKwo",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    },
+    {
+      "v": 12,
+      "name": "member",
+      "folders": [],
+      "requests": [
+        {
+          "v": "17",
+          "name": "member-list",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>member/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDUyNDk0LCJleHAiOjE3OTcwNTYwOTR9.NP8eRI3ryFPTDEDfYdRQrBmp1UTMNaebJaSTZtTQKwo",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "member-create",
+          "method": "POST",
+          "endpoint": "<<BASE_URL>>member/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDUyNDk0LCJleHAiOjE3OTcwNTYwOTR9.NP8eRI3ryFPTDEDfYdRQrBmp1UTMNaebJaSTZtTQKwo",
+            "authActive": true
+          },
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"familyId\": 1,\n  \"firstName\": \"Ralph Maron\",\n  \"middleName\": \"Avila\",\n  \"lastName\": \"Eda\",\n  \"sex\": \"Male\",\n  \"dateOfBirth\": \"2003-08-04\",\n  \"placeOfBirth\": \"General Trias, Cavite\",\n  \"phoneNumber\": \"09617906582\",\n  \"civilStatus\": \"Single\",\n  \"nationality\": \"Filipino\",\n  \"religion\": \"Roman Catholic\",\n  \"occupation\": \"Part-time Faculty\",\n  \"educationalAttainment\": \"College Graduate\",\n  \"isHead\": false,\n  \"relationshipToHead\": \"Child\",\n  \"isIndigenous\": false\n}"
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "member-detail",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>member/2/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDU0MTg2LCJleHAiOjE3OTcwNTc3ODZ9.K0jTZYzibkQ21dzvLhO_D0OP-qoqZ0N1ztihrHcowdg",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        },
+        {
+          "v": "17",
+          "name": "member-by-family-id",
+          "method": "GET",
+          "endpoint": "<<BASE_URL>>member/family/2/",
+          "params": [],
+          "headers": [],
+          "preRequestScript": "",
+          "testScript": "",
+          "auth": {
+            "authType": "bearer",
+            "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJhZG1pbiIsInJvbGUiOiJBZG1pbmlzdHJhdG9yIiwiaWF0IjoxNzk3MDUyNDk0LCJleHAiOjE3OTcwNTYwOTR9.NP8eRI3ryFPTDEDfYdRQrBmp1UTMNaebJaSTZtTQKwo",
+            "authActive": true
+          },
+          "body": {
+            "contentType": null,
+            "body": null
+          },
+          "requestVariables": [],
+          "responses": {},
+          "description": null
+        }
+      ],
+      "auth": {
+        "authType": "inherit",
+        "authActive": true
+      },
+      "headers": [],
+      "variables": [],
+      "description": null,
+      "preRequestScript": "",
+      "testScript": ""
+    }
+  ],
+  "requests": [],
+  "auth": {
+    "authType": "none",
+    "authActive": true
+  },
+  "headers": [],
+  "variables": [],
+  "description": "",
+  "preRequestScript": "",
+  "testScript": ""
+}
