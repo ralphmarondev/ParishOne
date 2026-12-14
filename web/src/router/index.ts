@@ -59,6 +59,12 @@ const router = createRouter({
 			meta: {requiresAuth: true, title: 'Settings'}
 		},
 		{
+			path: '/forbidden-page',
+			name: 'forbidden-page',
+			component: () => import('@/views/errors/ForbiddenIndex.vue'),
+			meta: {title: 'Forbidden Page'}
+		},
+		{
 			path: '/:pathMatch(.*)*',
 			name: 'not-found',
 			component: () => import('@/views/errors/NotFoundIndex.vue'),
