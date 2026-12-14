@@ -4,6 +4,7 @@ import axiosInstance from '@/axiosInstance.ts'
 import MainLayout from '@/layouts/MainLayout.vue'
 import type {Family} from '@/types/families.ts'
 import NewFamilyModal from '@/views/families/modals/NewFamilyModal.vue'
+import ViewFamilyModal from '@/views/families/modals/ViewFamilyModal.vue'
 
 const families = ref<Family[]>([])
 const isLoading = ref(false)
@@ -14,7 +15,7 @@ const showViewFamilyDialog = ref(false)
 const showUpdateFamilyDialog = ref(false)
 const showDeleteFamilyDialog = ref(false)
 
-const selectedFamilyId = ref<number | null>(null)
+const selectedFamilyId = ref(0)
 const searchQuery = ref('')
 
 const currentPage = ref(1)
@@ -26,7 +27,7 @@ const filteredFamilies = computed(() => {
 	if (searchQuery.value.trim()) {
 		const query = searchQuery.value.toLowerCase().trim()
 		filtered = filtered.filter(item => {
-			item.name.includes(query)
+			item.name.toLowerCase().includes(query)
 		})
 	}
 
@@ -260,5 +261,9 @@ onMounted(() => {
 		<NewFamilyModal
 				v-model:visible="showNewFamilyDialog"
 				@success="fetchFamilies" />
+
+		<ViewFamilyModal
+				:id="selectedFamilyId"
+				v-model:visible="showViewFamilyDialog" />
 	</MainLayout>
 </template>
