@@ -6,6 +6,7 @@ data class LoginRequest(
 )
 
 data class LoginResponse(
+    val id: Long,
     val accessToken: String,
     val refreshToken: String,
     val username: String,

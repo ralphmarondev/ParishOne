@@ -83,7 +83,8 @@ class AccountService(
             accessToken = accessToken,
             refreshToken = refreshToken,
             username = account.username,
-            role = account.role.name
+            role = account.role.name,
+            id = account.id
         )
     }
 
