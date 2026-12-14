@@ -39,10 +39,18 @@ class SecurityConfig {
 
                 // Account endpoints
                 auth.requestMatchers("/account/register/").hasAnyRole(RoleConstants.ADMINISTRATOR, RoleConstants.STAFF)
-                auth.requestMatchers("/account/batch/").hasAnyRole(RoleConstants.ADMINISTRATOR, RoleConstants.STAFF)
-                auth.requestMatchers(HttpMethod.GET, "/account/")
+                auth.requestMatchers(HttpMethod.GET, "/account/**")
                     .hasAnyRole(RoleConstants.ADMINISTRATOR, RoleConstants.STAFF)
 
+                // Family endpoints
+                auth.requestMatchers(HttpMethod.GET, "/family/**")
+                    .hasAnyRole(RoleConstants.ADMINISTRATOR, RoleConstants.STAFF)
+                auth.requestMatchers(HttpMethod.POST, "/family/**")
+                    .hasAnyRole(RoleConstants.ADMINISTRATOR, RoleConstants.STAFF)
+                auth.requestMatchers(HttpMethod.PUT, "/family/**")
+                    .hasAnyRole(RoleConstants.ADMINISTRATOR, RoleConstants.STAFF)
+                auth.requestMatchers(HttpMethod.DELETE, "/family/**")
+                    .hasAnyRole(RoleConstants.ADMINISTRATOR, RoleConstants.STAFF)
                 auth.anyRequest().authenticated()
             }
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
