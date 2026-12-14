@@ -3,6 +3,7 @@ import {computed, onMounted, ref} from 'vue'
 import axiosInstance from '@/axiosInstance.ts'
 import MainLayout from '@/layouts/MainLayout.vue'
 import type {Family} from '@/types/families.ts'
+import NewFamilyModal from '@/views/families/modals/NewFamilyModal.vue'
 
 const families = ref<Family[]>([])
 const isLoading = ref(false)
@@ -42,7 +43,7 @@ const totalPages = computed(() => {
 	return Math.ceil(filteredFamilies.value.length / itemsPerPage.value)
 })
 
-const fetchAccounts = async () => {
+const fetchFamilies = async () => {
 	isLoading.value = true
 	error.value = null
 	try {
@@ -86,7 +87,7 @@ const goToPage = (page: number) => {
 }
 
 onMounted(() => {
-	fetchAccounts()
+	fetchFamilies()
 })
 </script>
 
@@ -101,7 +102,7 @@ onMounted(() => {
 				<button
 						@click="handleAddNew"
 						class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition-colors shadow-sm hover:shadow-md">
-					<i class="bx bx-home-heart text-xl"></i>
+					<i class="bx bx-plus-circle text-xl"></i>
 					New Family
 				</button>
 			</div>
@@ -255,5 +256,9 @@ onMounted(() => {
 				</div>
 			</div>
 		</div>
+
+		<NewFamilyModal
+				v-model:visible="showNewFamilyDialog"
+				@success="fetchFamilies" />
 	</MainLayout>
 </template>
