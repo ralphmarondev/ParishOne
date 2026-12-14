@@ -1,21 +1,21 @@
 <template>
-	<div class="min-h-screen flex flex-col bg-linear-to-br from-emerald-50 via-white to-green-50 animate-fade-in">
+	<div class="min-h-screen flex flex-col bg-emerald-50 animate-fade-in">
 		<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-emerald-100/50">
 			<div class="container mx-auto px-6">
 				<div class="max-w-6xl mx-auto flex items-center justify-between py-4">
 					<div class="flex items-center gap-3 group cursor-pointer">
-						<div class="w-10 h-10 bg-linear-to-br from-emerald-600 to-green-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:shadow-emerald-500/40 group-hover:scale-105 transition-all duration-300">
+						<div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/25 group-hover:shadow-emerald-500/40 group-hover:scale-105 transition-all duration-300">
 							<span class="text-white font-bold text-lg">P</span>
 						</div>
-						<span class="text-2xl font-bold bg-linear-to-r from-emerald-700 to-green-600 bg-clip-text text-transparent group-hover:from-emerald-600 group-hover:to-green-500 transition-all duration-300">
+						<span class="text-2xl font-bold bg-emerald-700  bg-clip-text text-transparent group-hover:from-emerald-600 group-hover:to-green-500 transition-all duration-300">
 							Parish One
 						</span>
 					</div>
-					<router-link
+					<RouterLink
 							to="/login"
-							class="px-8 py-3 bg-linear-to-r from-emerald-600 to-green-500 text-white font-semibold rounded-full hover:shadow-xl hover:shadow-emerald-500/40 hover:scale-105 transition-all duration-300 ease-in-out">
+							class="px-8 py-3 bg-emerald-500 text-white font-semibold rounded-full hover:shadow-xl hover:shadow-emerald-500/40 hover:scale-105 transition-all duration-300 ease-in-out">
 						Login
-					</router-link>
+					</RouterLink>
 				</div>
 			</div>
 		</header>
@@ -46,7 +46,7 @@
 								<div class="absolute -top-10 -right-10 w-48 h-48 bg-emerald-200/30 rounded-full blur-3xl"></div>
 								<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-green-200/30 rounded-full blur-3xl"></div>
 								<img src="/favicon.png"
-								     alt="NPK Analyzer System"
+								     alt="Parish One"
 								     class="w-72 h-72 object-contain animate-float drop-shadow-2xl">
 							</div>
 						</div>

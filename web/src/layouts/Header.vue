@@ -2,9 +2,11 @@
 import {computed, onMounted, onUnmounted, ref} from 'vue'
 import {useRouter} from 'vue-router'
 import {useAuthStore} from '@/stores/auth'
+import {useLayoutStore} from '@/stores/layout.ts'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const layoutStore = useLayoutStore()
 
 const emit = defineEmits<{
 	(e: 'toggle-sidebar'): void
@@ -66,6 +68,7 @@ onUnmounted(() => {
 			</button>
 			<h1 class="text-lg font-semibold text-gray-800">
 				<!-- Page title can go here -->
+				<span>{{ layoutStore.currentPage}}</span>
 			</h1>
 		</div>
 

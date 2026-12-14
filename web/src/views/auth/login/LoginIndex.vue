@@ -41,13 +41,13 @@ async function login() {
 </script>
 
 <template>
-	<div class="min-h-screen flex flex-col bg-linear-to-br from-emerald-50 via-white to-green-50">
+	<div class="min-h-screen flex flex-col bg-emerald-50">
 		<main class="flex-1 flex items-center justify-center px-6">
 			<div class="w-full max-w-sm">
 				<div class="text-center mb-8">
-					<router-link to="/" class="inline-block hover:opacity-80 transition-opacity">
+					<RouterLink to="/" class="inline-block hover:opacity-80 transition-opacity">
 						<img src="/favicon.png" alt="Logo" class="w-16 h-16 mx-auto mb-4">
-					</router-link>
+					</RouterLink>
 					<h2 class="text-2xl font-bold text-gray-800 mb-2">
 						Log in to your account
 					</h2>
@@ -88,7 +88,7 @@ async function login() {
 					</div>
 					<button
 							type="submit"
-							class="w-full py-2.5 bg-linear-to-r from-emerald-600 to-green-500 text-white font-medium rounded-lg hover:shadow-lg hover:shadow-emerald-500/30 hover:scale-[1.02] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100 mt-2"
+							class="w-full py-3 bg-emerald-600 text-white font-medium rounded-lg hover:shadow-lg hover:shadow-emerald-500/30 hover:scale-[1.02] transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100 mt-2"
 							:disabled="isLoggingIn">
 						<span v-if="!isLoggingIn">
 							Log in

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import {onMounted, onUnmounted, ref, watch} from 'vue'
+import {useLayoutStore} from '@/stores/layout.ts'
 
+const layoutStore = useLayoutStore()
 const isMobileOpen = ref(false)
 
 const menuItems = [
@@ -10,6 +12,11 @@ const menuItems = [
 	{label: 'Reports', path: '/reports', icon: 'bx-bar-chart-alt-2'},
 	{label: 'Accounts', path: '/accounts', icon: 'bx-user-circle'}
 ]
+
+function updateTitle(page: string) {
+	layoutStore.setCurrentPage(page)
+	closeMobile()
+}
 
 const toggleMobile = () => {
 	isMobileOpen.value = !isMobileOpen.value
@@ -95,7 +102,7 @@ onUnmounted(() => {
 							class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-emerald-50 hover:text-emerald-600 transition-all duration-200 group relative"
 							active-class="bg-emerald-50 text-emerald-600"
 							exact-active-class="bg-emerald-100 text-emerald-700"
-							@click="closeMobile">
+							@click="updateTitle(item.label)">
 						<i :class="['bx', item.icon, 'text-xl']"></i>
 						<span class="text-sm font-medium whitespace-nowrap">
 							{{ item.label }}
