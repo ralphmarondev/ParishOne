@@ -84,7 +84,7 @@ onUnmounted(() => {
 			<div class="relative" @click.stop="toggleDropdown">
 				<div class="flex items-center gap-2 md:gap-3 p-1.5 rounded-lg hover:bg-emerald-50 transition-colors cursor-pointer">
 					<!-- Avatar -->
-					<span class="w-8 h-8 bg-linear-to-br from-emerald-600 to-green-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+					<span class="w-8 h-8 bg-emerald-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
 						{{ userInitials }}
 					</span>
 

@@ -84,7 +84,7 @@ onUnmounted(() => {
 		</button>
 		<div class="h-16 flex items-center px-4 border-b border-emerald-100">
 			<div class="flex items-center gap-3">
-				<div class="w-8 h-8 bg-linear-to-br from-emerald-600 to-green-500 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0">
+				<div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0">
 					P
 				</div>
 				<span class="text-lg font-semibold text-gray-800 whitespace-nowrap">
