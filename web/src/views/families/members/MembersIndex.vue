@@ -4,6 +4,25 @@ import axiosInstance from '@/axiosInstance.ts'
 import MainLayout from '@/layouts/MainLayout.vue'
 import type {Member} from '@/types/members.ts'
 import NewMemberModal from '@/views/families/members/modals/NewMemberModal.vue'
+import {useLayoutStore} from '@/stores/layout.ts'
+import {useRoute} from 'vue-router'
+import type {Family} from '@/types/families.ts'
+
+const layoutStore = useLayoutStore()
+const route = useRoute()
+const familyId = Number(route.params.id)
+
+const family = ref<Family>({
+	id: 0,
+	code: '',
+	name: '',
+	blockNumber: '',
+	barangay: '',
+	city: 'Flora',
+	province: 'Apayao',
+	landline: '',
+	householdNumber: ''
+})
 
 const members = ref<Member[]>([])
 const isLoading = ref(false)
@@ -43,11 +62,22 @@ const totalPages = computed(() => {
 	return Math.ceil(filteredMember.value.length / itemsPerPage.value)
 })
 
-const fetchMembers = async () => {
+async function fetchData() {
 	isLoading.value = true
 	error.value = null
+
 	try {
-		const response = await axiosInstance.get('member/')
+		const response = await axiosInstance.get(`family/${familyId}/`)
+		family.value = response.data
+	} catch (err) {
+		error.value = 'Failed to load family details. Please try again.'
+		console.error('Error fetching family details:', err)
+		isLoading.value = false
+		return
+	}
+
+	try {
+		const response = await axiosInstance.get(`member/family/${familyId}/`)
 		members.value = response.data
 
 		if (paginatedData.value.length === 0 && currentPage.value > 1) {
@@ -87,7 +117,11 @@ const goToPage = (page: number) => {
 }
 
 onMounted(() => {
-	fetchMembers()
+	fetchData()
+})
+
+onMounted(() => {
+	layoutStore.setCurrentPage('Families / Members')
 })
 </script>
 
@@ -97,7 +131,11 @@ onMounted(() => {
 			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 				<div>
 					<h2 class="text-2xl font-bold text-gray-800">Members Management</h2>
-					<p class="text-sm text-gray-500 mt-1">Manage all registered family members in the system.</p>
+					<p class="text-lg text-gray-500 mt-1">
+						Manage
+						<span class="bg-emerald-200 font-mono py-1 px-2 rounded">{{ family.name }}</span>
+						family members.
+					</p>
 				</div>
 				<button
 						@click="handleAddNew"
@@ -258,7 +296,8 @@ onMounted(() => {
 		</div>
 
 		<NewMemberModal
+				:id="familyId"
 				v-model:visible="showNewMemberDialog"
-				@success="fetchMembers" />
+				@success="fetchData" />
 	</MainLayout>
 </template>

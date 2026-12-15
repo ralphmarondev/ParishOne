@@ -4,6 +4,7 @@ import axiosInstance from '@/axiosInstance.ts'
 import type {Member} from '@/types/members.ts'
 
 interface Props {
+	id: number
 	visible: boolean
 }
 
@@ -13,8 +14,6 @@ const emit = defineEmits<{
 	(e: 'update:visible', value: boolean): void
 	(e: 'success'): void
 }>()
-
-const familyCode = ref<string>('')
 
 const memberForm = ref<Member>({
 	id: 0,
@@ -33,9 +32,7 @@ const memberForm = ref<Member>({
 	occupation: '',
 	educationalAttainment: '',
 	relationshipToHead: 'Child',
-	indigenousGroup: '',
-	indigenous: false,
-	head: false
+	indigenousGroup: ''
 })
 
 interface Errors {
@@ -72,9 +69,7 @@ const resetForm = (): void => {
 		occupation: '',
 		educationalAttainment: '',
 		relationshipToHead: 'Child',
-		indigenousGroup: '',
-		indigenous: false,
-		head: false
+		indigenousGroup: ''
 	}
 	submitError.value = null
 }
@@ -82,14 +77,6 @@ const resetForm = (): void => {
 function validateForm() {
 	errors.value.member = {}
 	const member = memberForm.value
-
-	if (member.family === 0) {
-		errors.value.member.name = 'Family  is required.'
-	}
-
-	if (!familyCode.value.trim()) {
-		errors.value.member.code = 'Family code is required.'
-	}
 
 	if (!member.firstName.trim()) {
 		errors.value.member.firstName = 'First name is required.'
@@ -118,10 +105,27 @@ async function handleSubmit() {
 	isSubmitting.value = true
 	submitError.value = null
 
-	const family = memberForm.value
+	const member = memberForm.value
 
 	try {
-		await axiosInstance.post('member/', {})
+		await axiosInstance.post('member/', {
+			familyId: props.id,
+			firstName: member.firstName,
+			lastName: member.lastName,
+			middleName: member.middleName,
+			suffix: member.suffix,
+			sex: member.sex,
+			dateOfBirth: member.dateOfBirth,
+			placeOfBirth: member.placeOfBirth,
+			phoneNumber: member.phoneNumber,
+			civilStatus: member.civilStatus,
+			nationality: member.nationality,
+			religion: member.religion,
+			occupation: member.occupation,
+			educationalAttainment: member.educationalAttainment,
+			relationshipToHead: member.relationshipToHead,
+			indigenousGroup: member.indigenousGroup
+		})
 		emit('success')
 		dialogVisible.value = false
 		resetForm()
@@ -193,21 +197,6 @@ watch(() => props.visible, (newVal: boolean): void => {
 						</div>
 						<div class="space-y-3 sm:space-y-4">
 							<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-								<div class="col-span-1">
-									<label class="block text-sm font-medium text-gray-700 mb-1">
-										Family Code <span class="text-red-500">*</span>
-									</label>
-									<input
-											v-model="familyCode"
-											type="text"
-											placeholder="e.g., FAM-00001"
-											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.member.familyCode ? 'border-red-500' : 'border-gray-300'"
-											required>
-									<p v-if="errors.member.familyCode" class="mt-1 text-xs text-red-500">
-										{{ errors.member.familyCode }}</p>
-								</div>
-
 								<div class="col-span-1">
 									<label class="block text-sm font-medium text-gray-700 mb-1">
 										First Name <span class="text-red-500">*</span>
@@ -333,8 +322,11 @@ watch(() => props.visible, (newVal: boolean): void => {
 											:class="errors.member.civilStatus ? 'border-red-500' : 'border-gray-300'"
 											required>
 										<option value="">Select Status</option>
-										<option value="Male">Single</option>
-										<option value="Female">Married</option>
+										<option value="Single">Single</option>
+										<option value="Married">Married</option>
+										<option value="Separated">Separated</option>
+										<option value="Divorced">Divorced</option>
+										<option value="Widowed">Widowed</option>
 									</select>
 									<p v-if="errors.member.civilStatus" class="mt-1 text-xs text-red-500">
 										{{ errors.member.civilStatus }}
@@ -433,9 +425,10 @@ watch(() => props.visible, (newVal: boolean): void => {
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
 											:class="errors.member.indigenousGroup ? 'border-red-500' : 'border-gray-300'"
 											required>
-										<option value="">Select Sex</option>
-										<option value="Male">Isneg</option>
-										<option value="Female">Itawes</option>
+										<option value="">Select Group</option>
+										<option value="Agta">Agta</option>
+										<option value="Isneg">Isneg</option>
+										<option value="Itawes">Itawes</option>
 									</select>
 									<p v-if="errors.member.indigenousGroup" class="mt-1 text-xs text-red-500">
 										{{ errors.member.indigenousGroup }}
