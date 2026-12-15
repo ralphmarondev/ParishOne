@@ -9,6 +9,7 @@ import {useRoute} from 'vue-router'
 import type {Family} from '@/types/families.ts'
 import ViewMemberModal from '@/views/families/members/modals/ViewMemberModal.vue'
 import DeleteMemberModal from '@/views/families/members/modals/DeleteMemberModal.vue'
+import UpdateMemberModal from '@/views/families/members/modals/UpdateMemberModal.vue'
 
 const layoutStore = useLayoutStore()
 const route = useRoute()
@@ -306,6 +307,11 @@ onMounted(() => {
 		<ViewMemberModal
 				:id="selectedMemberId"
 				v-model:visible="showViewMemberDialog"
+				@success="fetchData" />
+
+		<UpdateMemberModal
+				:id="selectedMemberId"
+				v-model:visible="showUpdateMemberDialog"
 				@success="fetchData" />
 
 		<DeleteMemberModal
