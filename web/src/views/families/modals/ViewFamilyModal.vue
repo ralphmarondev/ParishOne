@@ -98,7 +98,9 @@ watch(() => [props.visible, props.id] as const,
 							View Family
 						</h4>
 						<p class="text-sm text-gray-500">
-							{{ familyForm.name }} Family Details.
+							<span v-if="isLoading">Loading</span>
+							<span v-else>{{ familyForm.name }}</span>
+							Family Details.
 						</p>
 					</div>
 					<button
