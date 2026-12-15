@@ -145,11 +145,11 @@ onMounted(() => {
 								No accounts found
 							</td>
 						</tr>
-						<tr v-for="account in paginatedData"
+						<tr v-for="(account, index) in paginatedData"
 						    :key="account.id"
 						    class="border-b border-gray-100 hover:bg-emerald-50/50 transition-colors text-md text-gray-500 font-medium">
 							<td class="px-4 py-3">
-								{{ account.id }}
+								{{ (currentPage - 1) * itemsPerPage + index + 1 }}
 							</td>
 							<td class="px-4 py-3">
 								{{ account.username }}
