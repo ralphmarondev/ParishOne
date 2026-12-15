@@ -37,6 +37,7 @@ export const useAuthStore = defineStore('auth-store', () => {
 		const accountId = localStorage.getItem('account_id')
 
 		if (!accountId || !accessToken.value) {
+			logout()
 			return
 		}
 		try {

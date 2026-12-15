@@ -44,7 +44,7 @@ const router = createRouter({
 			path: '/accounts',
 			name: 'accounts',
 			component: () => import('@/views/accounts/account-list/AccountListIndex.vue'),
-			meta: {requiresAuth: true, title: 'Accounts'}
+			meta: {requiresAuth: true, requiresAdmin: true, title: 'Accounts'}
 		},
 		{
 			path: '/profile',
@@ -82,12 +82,24 @@ const router = createRouter({
 	}
 })
 
-router.beforeEach((to, _, next) => {
+router.beforeEach(async (to, _, next) => {
 	const authStore = useAuthStore()
 	authStore.loadTokens()
 
-	if (to.meta.requiresAuth && !authStore.accessToken) {
-		return {name: 'login'}
+	if (to.meta.requiresAuth && !authStore.account) {
+		await authStore.loadAccount()
+	}
+
+	if (to.meta.requiresAuth && !authStore.account) {
+		return next({name: 'login'})
+	}
+
+	if (to.meta.requiresAdmin && authStore.account?.role !== 'Administrator') {
+		return next({name: 'forbidden-page', replace: true})
+	}
+
+	if (to.name === 'login' && authStore.account) {
+		return next({name: 'dashboard'})
 	}
 
 	document.title = `${to.meta.title ?? 'Welcome'} | Parish One`
