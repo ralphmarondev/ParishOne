@@ -29,9 +29,9 @@ const router = createRouter({
 			meta: {requiresAuth: true, title: 'Families'}
 		},
 		{
-			path: '/members',
+			path: '/families/:id/members',
 			name: 'members',
-			component: () => import('@/views/members/MembersIndex.vue'),
+			component: () => import('@/views/families/members/MembersIndex.vue'),
 			meta: {requiresAuth: true, title: 'Members'}
 		},
 		{

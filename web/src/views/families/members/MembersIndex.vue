@@ -3,7 +3,7 @@ import {computed, onMounted, ref} from 'vue'
 import axiosInstance from '@/axiosInstance.ts'
 import MainLayout from '@/layouts/MainLayout.vue'
 import type {Member} from '@/types/members.ts'
-import NewMemberModal from '@/views/members/modals/NewMemberModal.vue'
+import NewMemberModal from '@/views/families/members/modals/NewMemberModal.vue'
 
 const members = ref<Member[]>([])
 const isLoading = ref(false)

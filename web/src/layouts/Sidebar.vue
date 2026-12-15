@@ -8,7 +8,6 @@ const isMobileOpen = ref(false)
 const menuItems = [
 	{label: 'Dashboard', path: '/dashboard', icon: 'bx-grid-alt'},
 	{label: 'Families', path: '/families', icon: 'bx-home-heart'},
-	{label: 'Members', path: '/members', icon: 'bx-user-pin'},
 	{label: 'Reports', path: '/reports', icon: 'bx-bar-chart-alt-2'},
 	{label: 'Accounts', path: '/accounts', icon: 'bx-user-circle'}
 ]

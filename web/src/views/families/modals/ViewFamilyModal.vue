@@ -2,6 +2,7 @@
 import {computed, ref, watch} from 'vue'
 import type {Family} from '@/types/families.ts'
 import axiosInstance from '@/axiosInstance.ts'
+import {useRouter} from 'vue-router'
 
 interface Props {
 	id: number
@@ -52,8 +53,18 @@ const dialogVisible = computed({
 	set: (value: boolean): void => emit('update:visible', value)
 })
 
+const router = useRouter()
+
 function handleClose() {
 	dialogVisible.value = false
+}
+
+function handleManageMembers() {
+	router.push({
+		name: 'members',
+		params: {id: props.id}
+	})
+	handleClose()
 }
 
 async function getFamilyDetail() {
@@ -239,8 +250,15 @@ watch(() => [props.visible, props.id] as const,
 							<button
 									type="button"
 									@click="handleClose"
+									class="hidden sm:inline-block px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50">
+								Cancel
+							</button>
+
+							<button
+									type="button"
+									@click="handleManageMembers"
 									class="px-6 sm:px-8 py-2 text-xs sm:text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1">
-								<span>Close</span>
+								<span>Manage Members</span>
 							</button>
 						</div>
 					</div>
