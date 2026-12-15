@@ -204,7 +204,16 @@ watch(() => props.visible, (newVal: boolean): void => {
 							<i class="bx bx-error-circle text-lg"></i>
 							{{ updateError }}
 						</div>
-						<div class="space-y-3 sm:space-y-4">
+						<div v-if="loadError"
+						     class="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg flex items-center gap-2 mb-3 text-sm">
+							<i class="bx bx-error-circle text-lg"></i>
+							{{ loadError }}
+						</div>
+						<div v-if="isLoading" class="py-10 text-center text-gray-500 min-h-20">
+							<i class="bx bx-loader-alt text-4xl animate-spin"></i>
+							<p>Loading family details...</p>
+						</div>
+						<div v-if="!isLoading" class="space-y-3 sm:space-y-4">
 							<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
 								<div class="col-span-1">
 									<label class="block text-sm font-medium text-gray-700 mb-1">
