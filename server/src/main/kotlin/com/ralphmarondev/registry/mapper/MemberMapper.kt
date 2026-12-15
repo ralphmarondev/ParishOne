@@ -19,9 +19,7 @@ fun Member.toResponse() = MemberResponse(
     religion = religion,
     occupation = occupation,
     educationalAttainment = educationalAttainment,
-    isHead = isHead,
     relationshipToHead = relationshipToHead,
-    isIndigenous = isIndigenous,
     indigenousGroup = indigenousGroup,
     isDeleted = isDeleted
 )

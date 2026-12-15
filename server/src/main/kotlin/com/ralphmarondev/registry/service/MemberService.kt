@@ -60,9 +60,7 @@ class MemberService(
             religion = request.religion,
             occupation = request.occupation,
             educationalAttainment = request.educationalAttainment,
-            isHead = request.isHead,
             relationshipToHead = request.relationshipToHead,
-            isIndigenous = request.isIndigenous,
             indigenousGroup = request.indigenousGroup
         )
         val savedMember = memberRepository.save(member)
@@ -94,9 +92,7 @@ class MemberService(
             religion = request.religion,
             occupation = request.occupation,
             educationalAttainment = request.educationalAttainment,
-            isHead = request.isHead,
             relationshipToHead = request.relationshipToHead,
-            isIndigenous = request.isIndigenous,
             indigenousGroup = request.indigenousGroup,
             updateDate = LocalDateTime.now()
         )

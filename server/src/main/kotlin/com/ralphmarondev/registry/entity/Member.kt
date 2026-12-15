@@ -38,13 +38,9 @@ data class Member(
     val occupation: String,
     @Column(name = "educational_attainment")
     val educationalAttainment: String,
-    @Column(name = "is_head")
-    val isHead: Boolean = false,
     @Enumerated(EnumType.STRING)
     @Column(name = "relationship_to_head")
     val relationshipToHead: RelationshipToHead,
-    @Column(name = "is_indigenous")
-    val isIndigenous: Boolean = false,
     @Column(name = "indigenous_group")
     val indigenousGroup: String? = null,
     @Column(name = "is_deleted")

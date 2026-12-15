@@ -20,9 +20,7 @@ data class MemberRequest(
     val religion: String,
     val occupation: String,
     val educationalAttainment: String,
-    val isHead: Boolean,
-    val relationshipToHead: RelationshipToHead = RelationshipToHead.Child,
-    val isIndigenous: Boolean,
+    val relationshipToHead: RelationshipToHead,
     val indigenousGroup: String? = null
 )
 
@@ -42,9 +40,7 @@ data class MemberResponse(
     val religion: String,
     val occupation: String,
     val educationalAttainment: String,
-    val isHead: Boolean,
     val relationshipToHead: RelationshipToHead,
-    val isIndigenous: Boolean,
     val indigenousGroup: String? = null,
     val isDeleted: Boolean
 )
