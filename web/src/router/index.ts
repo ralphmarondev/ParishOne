@@ -25,6 +25,12 @@ const router = createRouter({
 		},
 		...familiesRoutes,
 		{
+			path: '/certificates',
+			name: 'certificates',
+			component: () => import('@/views/certificates/CertificatesIndex.vue'),
+			meta: {requiresAuth: true, title: 'Certificates'}
+		},
+		{
 			path: '/reports',
 			name: 'reports',
 			component: () => import('@/views/reports/ReportsIndex.vue'),
