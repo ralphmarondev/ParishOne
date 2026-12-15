@@ -16,6 +16,4 @@ export interface Member {
 	educationalAttainment: string
 	relationshipToHead: string
 	indigenousGroup: string
-	indigenous: boolean
-	head: boolean
 }
