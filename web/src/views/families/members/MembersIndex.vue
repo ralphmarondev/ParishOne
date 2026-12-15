@@ -165,7 +165,7 @@ onMounted(() => {
 							<th class="w-[25%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Full Name</th>
 							<th class="w-[15%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Phone No.</th>
 							<th class="w-[15%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Birthday</th>
-							<th class="w-[15%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Civil Status</th>
+							<th class="w-[15%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Relation</th>
 							<th class="w-[20%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Religion</th>
 							<th class="w-[10%] px-4 py-3 text-center text-sm font-semibold text-gray-700">Actions</th>
 						</tr>
@@ -185,40 +185,41 @@ onMounted(() => {
 								No members found
 							</td>
 						</tr>
-						<tr v-for="family in paginatedData"
-						    :key="family.id"
+						<tr v-for="member in paginatedData"
+						    :key="member.id"
 						    class="border-b border-gray-100 hover:bg-emerald-50/50 transition-colors text-md text-gray-500 font-medium">
 							<td class="px-4 py-3">
-								{{ family.firstName + ' ' + family.lastName }}
+								{{ member.firstName + ' ' + member.lastName }}
 							</td>
 							<td class="px-4 py-3">
-								{{ family.phoneNumber }}
+								{{ member.phoneNumber }}
 							</td>
 							<td class="px-4 py-3">
-								{{ family.dateOfBirth }}
+								{{ member.dateOfBirth }}
 							</td>
 							<td class="px-4 py-3">
-								{{ family.civilStatus }}
+								<span v-if="member.relationshipToHead === 'Self'">Head</span>
+								<span v-else>{{ member.relationshipToHead}}</span>
 							</td>
 							<td class="px-4 py-3">
-								{{ family.religion }}
+								{{ member.religion }}
 							</td>
 							<td class="px-4 py-3 text-center">
 								<div class="flex items-center justify-center gap-1">
 									<button
-											@click="handleView(family)"
+											@click="handleView(member)"
 											class="py-1.5 px-2 bg-blue-500 text-white hover:bg-blue-600 rounded-lg transition-colors cursor-pointer"
 											title="View Details">
 										<i class="bx bx-show text-sm"></i>
 									</button>
 									<button
-											@click="handleEdit(family)"
+											@click="handleEdit(member)"
 											class="py-1.5 px-2 bg-amber-500 text-white hover:bg-amber-600 rounded-lg transition-colors cursor-pointer"
 											title="Edit">
 										<i class="bx bx-edit-alt text-sm"></i>
 									</button>
 									<button
-											@click="handleDelete(family)"
+											@click="handleDelete(member)"
 											class="py-1.5 px-2 bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors cursor-pointer"
 											title="Delete">
 										<i class="bx bx-trash text-sm"></i>
