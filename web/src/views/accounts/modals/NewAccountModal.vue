@@ -81,9 +81,6 @@ async function handleSubmit() {
 
 	const account = accountForm.value
 
-	console.log(`Username: ${account.username}`)
-	console.log(`Role: ${account.role}`)
-	console.log(`Password: ${account.password}`)
 	try {
 		await axiosInstance.post('account/register/', {
 			username: account.username,
