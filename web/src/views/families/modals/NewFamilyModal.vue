@@ -138,7 +138,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 				<div class="hidden md:flex items-center justify-between px-6 py-4 border-b border-gray-200 shrink-0">
 					<div>
 						<h4 class="text-lg font-semibold text-gray-800">
-							Create New Family
+							Add New Family
 						</h4>
 						<p class="text-sm text-gray-500">
 							Please fill in the details to continue.
@@ -154,7 +154,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 
 				<div class="md:hidden flex items-center justify-between px-3 py-2 border-b border-gray-200 shrink-0">
 					<h4 class="text-sm font-semibold text-gray-800">
-						Create New Family
+						Add New Family
 					</h4>
 					<button
 							type="button"
@@ -165,8 +165,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 					</button>
 				</div>
 
-				<form @submit.prevent="handleSubmit">
-					<div class="flex-1 overflow-y-auto px-3 sm:px-4 md:px-6 py-3 sm:py-4">
+				<form @submit.prevent="handleSubmit" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+					<div class="flex-1 min-h-0 overflow-y-auto px-3 sm:px-4 md:px-6 py-3 sm:py-4">
 						<div v-if="submitError"
 						     class="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg flex items-center gap-2 mb-3 text-sm">
 							<i class="bx bx-error-circle text-lg"></i>

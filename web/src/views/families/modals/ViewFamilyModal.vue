@@ -122,8 +122,8 @@ watch(() => [props.visible, props.id] as const,
 					</button>
 				</div>
 
-				<form @submit.prevent="handleClose">
-					<div class="flex-1 overflow-y-auto px-3 sm:px-4 md:px-6 py-3 sm:py-4">
+				<form @submit.prevent="handleClose" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+					<div class="flex-1 min-h-0 overflow-y-auto px-3 sm:px-4 md:px-6 py-3 sm:py-4">
 						<div v-if="loadError"
 						     class="bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg flex items-center gap-2 mb-3 text-sm">
 							<i class="bx bx-error-circle text-lg"></i>
