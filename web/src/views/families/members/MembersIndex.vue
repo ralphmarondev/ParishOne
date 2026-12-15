@@ -7,6 +7,7 @@ import NewMemberModal from '@/views/families/members/modals/NewMemberModal.vue'
 import {useLayoutStore} from '@/stores/layout.ts'
 import {useRoute} from 'vue-router'
 import type {Family} from '@/types/families.ts'
+import ViewMemberModal from '@/views/families/members/modals/ViewMemberModal.vue'
 
 const layoutStore = useLayoutStore()
 const route = useRoute()
@@ -199,7 +200,7 @@ onMounted(() => {
 							</td>
 							<td class="px-4 py-3">
 								<span v-if="member.relationshipToHead === 'Self'">Head</span>
-								<span v-else>{{ member.relationshipToHead}}</span>
+								<span v-else>{{ member.relationshipToHead }}</span>
 							</td>
 							<td class="px-4 py-3">
 								{{ member.religion }}
@@ -299,6 +300,11 @@ onMounted(() => {
 		<NewMemberModal
 				:id="familyId"
 				v-model:visible="showNewMemberDialog"
+				@success="fetchData" />
+
+		<ViewMemberModal
+				:id="selectedMemberId"
+				v-model:visible="showViewMemberDialog"
 				@success="fetchData" />
 	</MainLayout>
 </template>
