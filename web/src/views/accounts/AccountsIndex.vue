@@ -3,6 +3,7 @@ import {computed, onMounted, ref} from 'vue'
 import axiosInstance from '@/axiosInstance.ts'
 import MainLayout from '@/layouts/MainLayout.vue'
 import type {Account} from '@/types/accounts.ts'
+import NewAccountModal from '@/views/accounts/modals/NewAccountModal.vue'
 
 const accounts = ref<Account[]>([])
 const isLoading = ref(false)
@@ -13,10 +14,8 @@ const showViewAccountDialog = ref(false)
 const showUpdateAccountDialog = ref(false)
 const showDeleteAccountDialog = ref(false)
 
-const selectedAccountId = ref<number | null>(null)
-
+const selectedAccountId = ref(0)
 const searchQuery = ref('')
-const selectedRole = ref('')
 
 const currentPage = ref(1)
 const itemsPerPage = ref(10)
@@ -29,12 +28,6 @@ const filteredAccounts = computed(() => {
 		filtered = filtered.filter(item => {
 			item.username.toLowerCase().includes(query)
 		})
-	}
-
-	if (selectedRole.value) {
-		filtered = filtered.filter(item =>
-				item.role.toLowerCase() === selectedRole.value.toLowerCase()
-		)
 	}
 
 	return filtered
@@ -61,8 +54,8 @@ const fetchAccounts = async () => {
 			currentPage.value--
 		}
 	} catch (err) {
-		error.value = 'Failed to load accounts. Please try again.'
-		console.error('Error fetching accounts:', err)
+		error.value = 'Failed to load families. Please try again.'
+		console.error('Error fetching families:', err)
 	} finally {
 		isLoading.value = false
 	}
@@ -93,14 +86,6 @@ const goToPage = (page: number) => {
 	}
 }
 
-const getStatusBadgeClass = (role: string) => {
-	const roleMap: Record<string, string> = {
-		'admin': 'bg-green-100 text-green-700',
-		'user': 'bg-yellow-100 text-yellow-700'
-	}
-	return roleMap[role] || 'bg-gray-100 text-gray-700'
-}
-
 onMounted(() => {
 	fetchAccounts()
 })
@@ -112,7 +97,7 @@ onMounted(() => {
 			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 				<div>
 					<h2 class="text-2xl font-bold text-gray-800">Account Management</h2>
-					<p class="text-sm text-gray-500 mt-1">Manage all registered accounts in the system</p>
+					<p class="text-sm text-gray-500 mt-1">Manage all registered accounts in the system.</p>
 				</div>
 				<button
 						@click="handleAddNew"
@@ -122,38 +107,15 @@ onMounted(() => {
 				</button>
 			</div>
 
-			<!-- Filters Section -->
-			<div class="bg-white rounded-lg shadow-sm border border-emerald-100 p-4">
-				<div class="flex flex-col sm:flex-row sm:items-center gap-3">
-					<div class="flex-1 relative">
-						<i class="bx bx-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
-						<input
-								v-model="searchQuery"
-								type="text"
-								placeholder="Search by username..."
-								class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors">
-					</div>
+			<div class="z-0">
+				<div class="flex relative">
+					<i class="bx bx-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+					<input
+							v-model="searchQuery"
+							type="text"
+							placeholder="Search by username..."
+							class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors">
 				</div>
-
-				<!-- Results count -->
-				<div class="mt-3 flex items-center justify-between text-sm text-gray-500">
-        <span>
-          Showing {{ paginatedData.length }} of {{
-		        filteredAccounts.length
-          }} account{{ filteredAccounts.length !== 1 ? 's' : '' }}
-        </span>
-					<span v-if="isLoading" class="flex items-center gap-1">
-          <i class="bx bx-loader-alt animate-spin"></i>
-          Loading...
-        </span>
-				</div>
-			</div>
-
-			<!-- Error Alert -->
-			<div v-if="error"
-			     class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg flex items-center gap-2">
-				<i class="bx bx-error-circle text-xl"></i>
-				{{ error }}
 			</div>
 
 			<!-- Data Table -->
@@ -162,57 +124,58 @@ onMounted(() => {
 					<table class="w-full">
 						<thead class="bg-emerald-50 border-b border-emerald-100">
 						<tr>
-							<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Username</th>
-							<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700">Role</th>
-							<th class="px-4 py-3 text-center text-sm font-semibold text-gray-700">Actions</th>
+							<th class="w-[10%] px-4 py-3 text-left text-sm font-semibold text-gray-700">No.</th>
+							<th class="w-[40%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Username</th>
+							<th class="w-[40%] px-4 py-3 text-left text-sm font-semibold text-gray-700">Role</th>
+							<th class="w-[10%] px-4 py-3 text-center text-sm font-semibold text-gray-700">Actions</th>
 						</tr>
 						</thead>
 						<tbody>
 						<tr v-if="isLoading && accounts.length === 0"
 						    class="border-b border-gray-100">
-							<td colspan="4" class="px-4 py-8 text-center text-gray-500">
+							<td colspan="6" class="px-4 py-8 text-center text-gray-500">
 								<i class="bx bx-loader-alt text-4xl block text-gray-300 animate-spin"></i>
 								Loading accounts...
 							</td>
 						</tr>
 						<tr v-else-if="paginatedData.length === 0 && !isLoading"
 						    class="border-b border-gray-100">
-							<td colspan="4" class="px-4 py-8 text-center text-gray-500">
+							<td colspan="6" class="px-4 py-8 text-center text-gray-500">
 								<i class="bx bx-data text-4xl block text-gray-300"></i>
 								No accounts found
 							</td>
 						</tr>
 						<tr v-for="account in paginatedData"
 						    :key="account.id"
-						    class="border-b border-gray-100 hover:bg-emerald-50/50 transition-colors">
-							<td class="px-4 py-3 text-sm text-gray-800 font-medium ">
-								{{ account.username }}
-							</td>
-							<td class="px-4 py-3 text-sm">
-                <span class="inline-flex px-2 py-1 rounded-full text-xs font-medium"
-                      :class="getStatusBadgeClass(account.role)">
-                  {{ account.role }}
-                </span>
+						    class="border-b border-gray-100 hover:bg-emerald-50/50 transition-colors text-md text-gray-500 font-medium">
+							<td class="px-4 py-3">
+								{{ account.id }}
 							</td>
 							<td class="px-4 py-3">
+								{{ account.username }}
+							</td>
+							<td class="px-4 py-3">
+								{{ account.role }}
+							</td>
+							<td class="px-4 py-3 text-center">
 								<div class="flex items-center justify-center gap-1">
 									<button
 											@click="handleView(account)"
-											class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+											class="py-1.5 px-2 bg-blue-500 text-white hover:bg-blue-600 rounded-lg transition-colors cursor-pointer"
 											title="View Details">
-										<i class="bx bx-show text-lg"></i>
+										<i class="bx bx-show text-sm"></i>
 									</button>
 									<button
 											@click="handleEdit(account)"
-											class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+											class="py-1.5 px-2 bg-amber-500 text-white hover:bg-amber-600 rounded-lg transition-colors cursor-pointer"
 											title="Edit">
-										<i class="bx bx-edit-alt text-lg"></i>
+										<i class="bx bx-edit-alt text-sm"></i>
 									</button>
 									<button
 											@click="handleDelete(account)"
-											class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+											class="py-1.5 px-2 bg-red-500 text-white hover:bg-red-600 rounded-lg transition-colors cursor-pointer"
 											title="Delete">
-										<i class="bx bx-trash text-lg"></i>
+										<i class="bx bx-trash text-sm"></i>
 									</button>
 								</div>
 							</td>
@@ -285,5 +248,9 @@ onMounted(() => {
 				</div>
 			</div>
 		</div>
+
+		<NewAccountModal
+				v-model:visible="showNewAccountDialog"
+				@success="fetchAccounts" />
 	</MainLayout>
 </template>

@@ -33,7 +33,7 @@ const router = createRouter({
 		{
 			path: '/accounts',
 			name: 'accounts',
-			component: () => import('@/views/accounts/account-list/AccountListIndex.vue'),
+			component: () => import('@/views/accounts/AccountsIndex.vue'),
 			meta: {requiresAuth: true, requiresAdmin: true, title: 'Accounts'}
 		},
 		{
