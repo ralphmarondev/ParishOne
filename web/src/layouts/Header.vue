@@ -77,14 +77,12 @@ onUnmounted(() => {
 				<i class="bx bx-menu text-2xl text-gray-600"></i>
 			</button>
 			<h1 class="text-lg font-semibold text-gray-800">
-				<!-- Page title can go here -->
 				<span>{{ layoutStore.currentPage }}</span>
 			</h1>
 		</div>
 
 		<!-- Right Section -->
 		<div class="flex items-center gap-3 md:gap-4">
-			<!-- Notification Bell -->
 			<button class="relative p-2 text-gray-600 hover:text-emerald-600 transition-colors rounded-full hover:bg-emerald-50">
 				<i class="bx bx-bell text-xl"></i>
 				<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full"></span>
@@ -124,13 +122,6 @@ onUnmounted(() => {
 							@click="navigateToProfile">
 						<i class="bx bx-user text-lg"></i>
 						Profile
-					</RouterLink>
-					<RouterLink
-							to="/settings"
-							class="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition"
-							@click="navigateToSettings">
-						<i class="bx bx-cog text-lg"></i>
-						Settings
 					</RouterLink>
 					<hr class="my-1 border-emerald-100">
 					<button
