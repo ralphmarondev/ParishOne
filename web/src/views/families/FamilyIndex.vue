@@ -5,6 +5,7 @@ import MainLayout from '@/layouts/MainLayout.vue'
 import type {Family} from '@/types/families.ts'
 import NewFamilyModal from '@/views/families/modals/NewFamilyModal.vue'
 import ViewFamilyModal from '@/views/families/modals/ViewFamilyModal.vue'
+import DeleteFamilyModal from '@/views/families/modals/DeleteFamilyModal.vue'
 
 const families = ref<Family[]>([])
 const isLoading = ref(false)
@@ -265,5 +266,10 @@ onMounted(() => {
 		<ViewFamilyModal
 				:id="selectedFamilyId"
 				v-model:visible="showViewFamilyDialog" />
+
+		<DeleteFamilyModal
+				:id="selectedFamilyId"
+				v-model:visible="showDeleteFamilyDialog"
+				@success="fetchFamilies" />
 	</MainLayout>
 </template>
