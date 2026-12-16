@@ -5,6 +5,7 @@ import MainLayout from '@/layouts/MainLayout.vue'
 import type {Account} from '@/types/accounts.ts'
 import NewAccountModal from '@/views/accounts/modals/NewAccountModal.vue'
 import ViewAccountModal from '@/views/accounts/modals/ViewAccountModal.vue'
+import DeleteAccountModal from '@/views/accounts/modals/DeleteAccountModal.vue'
 
 const accounts = ref<Account[]>([])
 const isLoading = ref(false)
@@ -257,5 +258,10 @@ onMounted(() => {
 		<ViewAccountModal
 				:id="selectedAccountId"
 				v-model:visible="showViewAccountDialog" />
+
+		<DeleteAccountModal
+				:id="selectedAccountId"
+				v-model:visible="showDeleteAccountDialog"
+				@success="fetchAccounts" />
 	</MainLayout>
 </template>
