@@ -308,7 +308,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 									<select
 											v-model="memberForm.sex"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.member.sex ? 'border-red-500' : 'border-gray-300'">
+											:class="errors.member.sex ? 'border-red-500' : 'border-gray-300'"
+											required>
 										<option value="">Select Sex</option>
 										<option value="Male">Male</option>
 										<option value="Female">Female</option>
