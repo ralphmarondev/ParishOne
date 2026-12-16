@@ -1,17 +1,23 @@
 <script setup lang="ts">
-import {onMounted, onUnmounted, ref, watch} from 'vue'
+import {computed, onMounted, onUnmounted, ref, watch} from 'vue'
 import {useLayoutStore} from '@/stores/layout.ts'
+import {useAuthStore} from '@/stores/auth.ts'
 
 const layoutStore = useLayoutStore()
+const authStore = useAuthStore()
+
 const isMobileOpen = ref(false)
 
-const menuItems = [
+const menuItems = computed(() => [
 	{label: 'Dashboard', path: '/dashboard', icon: 'bx-grid-alt'},
 	{label: 'Families', path: '/families', icon: 'bx-home-heart'},
 	{label: 'Certificates', path: '/certificates', icon: 'bx-file'},
 	{label: 'Reports', path: '/reports', icon: 'bx-bar-chart-alt-2'},
-	{label: 'Accounts', path: '/accounts', icon: 'bx-user-circle'}
-]
+
+	...(authStore.account?.role === 'Administrator'
+			? [{label: 'Accounts', path: '/accounts', icon: 'bx-user-circle'}]
+			: [])
+])
 
 function updateTitle(page: string) {
 	layoutStore.setCurrentPage(page)
