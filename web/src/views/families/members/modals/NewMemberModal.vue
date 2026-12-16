@@ -87,11 +87,11 @@ function validateForm() {
 	}
 
 	if (!member.middleName.trim()) {
-		errors.value.member.city = 'Middle name is required.'
+		errors.value.member.middleName = 'Middle name is required.'
 	}
 
 	if (!member.dateOfBirth.trim()) {
-		errors.value.member.province = 'Date of birth is required.'
+		errors.value.member.dateOfBirth = 'Date of birth is required.'
 	}
 
 	return Object.keys(errors.value.member).length === 0
@@ -272,7 +272,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 									</label>
 									<input
 											v-model="memberForm.dateOfBirth"
-											type="text"
+											type="date"
+											:max="new Date().toISOString().split('T')[0]"
 											placeholder="e.g., 2003-08-04"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
 											:class="errors.member.dateOfBirth ? 'border-red-500' : 'border-gray-300'"
