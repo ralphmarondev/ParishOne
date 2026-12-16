@@ -4,6 +4,7 @@ import axiosInstance from '@/axiosInstance.ts'
 import MainLayout from '@/layouts/MainLayout.vue'
 import type {Account} from '@/types/accounts.ts'
 import NewAccountModal from '@/views/accounts/modals/NewAccountModal.vue'
+import ViewAccountModal from '@/views/accounts/modals/ViewAccountModal.vue'
 
 const accounts = ref<Account[]>([])
 const isLoading = ref(false)
@@ -252,5 +253,9 @@ onMounted(() => {
 		<NewAccountModal
 				v-model:visible="showNewAccountDialog"
 				@success="fetchAccounts" />
+
+		<ViewAccountModal
+				:id="selectedAccountId"
+				v-model:visible="showViewAccountDialog" />
 	</MainLayout>
 </template>

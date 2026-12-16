@@ -117,7 +117,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 			v-if="dialogVisible"
 			@click.self="handleClose"
 			class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/50 backdrop-blur-sm">
-		<div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col md:flex-row overflow-hidden">
+		<div class="bg-white rounded-xl shadow-2xl w-full max-w-md max-h-[90vh] flex flex-col md:flex-row overflow-hidden">
 			<div class="flex-1 flex flex-col min-w-0 max-h-[90vh] md:max-h-none">
 				<div class="hidden md:flex items-center justify-between px-6 py-4 border-b border-gray-200 shrink-0">
 					<div>
@@ -157,7 +157,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 							{{ submitError }}
 						</div>
 						<div class="space-y-3 sm:space-y-4">
-							<div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+							<div class="grid grid-cols-1 gap-3 sm:gap-4">
 								<div class="col-span-1">
 									<label class="block text-sm font-medium text-gray-700 mb-1">
 										Username <span class="text-red-500">*</span>
