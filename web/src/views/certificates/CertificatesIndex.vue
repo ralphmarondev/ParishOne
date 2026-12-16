@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {ref} from 'vue'
 import MainLayout from '@/layouts/MainLayout.vue'
+import BaptismalCertificateModal from '@/views/certificates/modals/BaptismalCertificateModal.vue'
 
 const showBaptismalModal = ref(false)
 const showConfirmationModal = ref(false)
@@ -79,5 +80,7 @@ const certificates = [
 				</div>
 			</div>
 		</div>
+
+		<BaptismalCertificateModal v-model:visible="showBaptismalModal" />
 	</MainLayout>
 </template>
