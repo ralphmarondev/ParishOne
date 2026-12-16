@@ -165,10 +165,10 @@ watch(() => [props.visible, props.id] as const,
 				<div class="hidden md:flex items-center justify-between px-6 py-4 border-b border-gray-200 shrink-0">
 					<div>
 						<h4 class="text-lg font-semibold text-gray-800">
-							Add New Account
+							Update Account
 						</h4>
 						<p class="text-sm text-gray-500">
-							Please fill in the details to continue.
+							Please fill in the updated details to continue.
 						</p>
 					</div>
 					<button
@@ -181,7 +181,7 @@ watch(() => [props.visible, props.id] as const,
 
 				<div class="md:hidden flex items-center justify-between px-3 py-2 border-b border-gray-200 shrink-0">
 					<h4 class="text-sm font-semibold text-gray-800">
-						Add New Account
+						Update Account
 					</h4>
 					<button
 							type="button"
