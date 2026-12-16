@@ -224,7 +224,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 											type="text"
 											placeholder="e.g., Eda"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.family.name ? 'border-red-500' : 'border-gray-300'">
+											:class="errors.family.name ? 'border-red-500' : 'border-gray-300'"
+											required>
 									<p v-if="errors.family.name" class="mt-1 text-xs text-red-500">{{ errors.family.name }}</p>
 								</div>
 
@@ -237,7 +238,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 											type="text"
 											placeholder="e.g., 972A"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.family.blockNumber ? 'border-red-500' : 'border-gray-300'">
+											:class="errors.family.blockNumber ? 'border-red-500' : 'border-gray-300'"
+											required>
 									<p v-if="errors.family.blockNumber" class="mt-1 text-xs text-red-500">
 										{{ errors.family.blockNumber }}</p>
 								</div>
@@ -251,7 +253,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 											type="text"
 											placeholder="e.g., 3501"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.family.householdNumber ? 'border-red-500' : 'border-gray-300'">
+											:class="errors.family.householdNumber ? 'border-red-500' : 'border-gray-300'"
+											required>
 									<p v-if="errors.family.householdNumber" class="mt-1 text-xs text-red-500">
 										{{ errors.family.householdNumber }}</p>
 								</div>
@@ -263,7 +266,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 									<select
 											v-model="familyForm.barangay"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.family.barangay ? 'border-red-500' : 'border-gray-300'">
+											:class="errors.family.barangay ? 'border-red-500' : 'border-gray-300'"
+											required>
 										<option value="">Select Barangay</option>
 										<option value="Allig">Allig</option>
 										<option value="Anninipan">Anninipan</option>
@@ -294,7 +298,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 											type="text"
 											placeholder="e.g., Flora"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.family.city ? 'border-red-500' : 'border-gray-300'">
+											:class="errors.family.city ? 'border-red-500' : 'border-gray-300'"
+											required>
 									<p v-if="errors.family.city" class="mt-1 text-xs text-red-500">{{ errors.family.city }}</p>
 								</div>
 
@@ -307,7 +312,8 @@ watch(() => props.visible, (newVal: boolean): void => {
 											type="text"
 											placeholder="e.g., Apayao"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.family.province ? 'border-red-500' : 'border-gray-300'">
+											:class="errors.family.province ? 'border-red-500' : 'border-gray-300'"
+											required>
 									<p v-if="errors.family.province" class="mt-1 text-xs text-red-500">
 										{{ errors.family.province }}
 									</p>
