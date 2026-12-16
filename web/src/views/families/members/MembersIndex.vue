@@ -229,7 +229,8 @@ onMounted(() => {
 								{{ member.firstName + ' ' + member.lastName }}
 							</td>
 							<td class="px-4 py-3">
-								{{ member.phoneNumber }}
+								<span v-if="member.phoneNumber">{{ member.phoneNumber }}</span>
+								<span v-else>N/A</span>
 							</td>
 							<td class="px-4 py-3">
 								{{ formatDate(member.dateOfBirth) }}

@@ -81,17 +81,29 @@ function validateForm() {
 	if (!member.firstName.trim()) {
 		errors.value.member.firstName = 'First name is required.'
 	}
-
 	if (!member.lastName.trim()) {
 		errors.value.member.lastName = 'Last name is required.'
 	}
-
-	if (!member.middleName.trim()) {
-		errors.value.member.middleName = 'Middle name is required.'
+	if (!member.sex.trim()) {
+		errors.value.member.sex = 'Sex is required.'
 	}
-
 	if (!member.dateOfBirth.trim()) {
 		errors.value.member.dateOfBirth = 'Date of birth is required.'
+	}
+	if (!member.placeOfBirth.trim()) {
+		errors.value.member.placeOfBirth = 'Place of birth is required.'
+	}
+	if (!member.civilStatus.trim()) {
+		errors.value.member.civilStatus = 'Civil status is required.'
+	}
+	if (!member.nationality.trim()) {
+		errors.value.member.nationality = 'Nationality is required.'
+	}
+	if (!member.religion.trim()) {
+		errors.value.member.religion = 'Religion is required.'
+	}
+	if (!member.relationshipToHead.trim()) {
+		errors.value.member.relationshipToHead = 'Relationship to head is required.'
 	}
 
 	return Object.keys(errors.value.member).length === 0
@@ -299,15 +311,14 @@ watch(() => props.visible, (newVal: boolean): void => {
 
 								<div class="col-span-1">
 									<label class="block text-sm font-medium text-gray-700 mb-1">
-										Phone Number <span class="text-red-500">*</span>
+										Phone Number
 									</label>
 									<input
 											v-model="memberForm.phoneNumber"
 											type="text"
 											placeholder="e.g., 09617906582"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.member.phoneNumber ? 'border-red-500' : 'border-gray-300'"
-											required>
+											:class="errors.member.phoneNumber ? 'border-red-500' : 'border-gray-300'">
 									<p v-if="errors.member.phoneNumber" class="mt-1 text-xs text-red-500">
 										{{ errors.member.phoneNumber }}
 									</p>
@@ -368,15 +379,14 @@ watch(() => props.visible, (newVal: boolean): void => {
 
 								<div class="col-span-1">
 									<label class="block text-sm font-medium text-gray-700 mb-1">
-										Occupation <span class="text-red-500">*</span>
+										Occupation
 									</label>
 									<input
 											v-model="memberForm.occupation"
 											type="text"
 											placeholder="e.g., Farmer"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.member.occupation ? 'border-red-500' : 'border-gray-300'"
-											required>
+											:class="errors.member.occupation ? 'border-red-500' : 'border-gray-300'">
 									<p v-if="errors.member.occupation" class="mt-1 text-xs text-red-500">
 										{{ errors.member.occupation }}
 									</p>
@@ -384,15 +394,14 @@ watch(() => props.visible, (newVal: boolean): void => {
 
 								<div class="col-span-1">
 									<label class="block text-sm font-medium text-gray-700 mb-1">
-										Educational Attainment <span class="text-red-500">*</span>
+										Educational Attainment
 									</label>
 									<input
 											v-model="memberForm.educationalAttainment"
 											type="text"
 											placeholder="e.g., College Graduate"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.member.educationalAttainment ? 'border-red-500' : 'border-gray-300'"
-											required>
+											:class="errors.member.educationalAttainment ? 'border-red-500' : 'border-gray-300'">
 									<p v-if="errors.member.educationalAttainment" class="mt-1 text-xs text-red-500">
 										{{ errors.member.educationalAttainment }}
 									</p>
@@ -419,13 +428,12 @@ watch(() => props.visible, (newVal: boolean): void => {
 
 								<div class="col-span-1">
 									<label class="block text-sm font-medium text-gray-700 mb-1">
-										Indigenous Group <span class="text-red-500">*</span>
+										Indigenous Group
 									</label>
 									<select
 											v-model="memberForm.indigenousGroup"
 											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.member.indigenousGroup ? 'border-red-500' : 'border-gray-300'"
-											required>
+											:class="errors.member.indigenousGroup ? 'border-red-500' : 'border-gray-300'">
 										<option value="">Select Group</option>
 										<option value="Agta">Agta</option>
 										<option value="Isneg">Isneg</option>
