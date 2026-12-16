@@ -19,21 +19,45 @@ const showDeleteAccountDialog = ref(false)
 
 const selectedAccountId = ref(0)
 const searchQuery = ref('')
+const selectedRole = ref('')
 
 const currentPage = ref(1)
 const itemsPerPage = ref(10)
 
 const filteredAccounts = computed(() => {
-	let filtered = accounts.value
+	let filtered = [...accounts.value]
 
+	// Search by username
 	if (searchQuery.value.trim()) {
 		const query = searchQuery.value.toLowerCase().trim()
-		filtered = filtered.filter(item => {
-			item.username.toLowerCase().includes(query)
-		})
+		filtered = filtered.filter(item =>
+				item.username.toLowerCase().includes(query)
+		)
 	}
 
-	return filtered
+	// Filter by role
+	if (selectedRole.value) {
+		filtered = filtered.filter(item =>
+				item.role === selectedRole.value
+		)
+	}
+
+	return filtered.sort((a, b) => {
+		const roleOrder: Record<string, number> = {
+			Administrator: 1,
+			Staff: 2
+		}
+
+		const roleComparison = (roleOrder[a.role] ?? 99) - (roleOrder[b.role] ?? 99)
+
+		if (roleComparison !== 0) {
+			return roleComparison
+		}
+
+		return a.username.localeCompare(b.username, undefined, {
+			sensitivity: 'base'
+		})
+	})
 })
 
 const paginatedData = computed(() => {
@@ -52,13 +76,10 @@ const fetchAccounts = async () => {
 	try {
 		const response = await axiosInstance.get('account/')
 		accounts.value = response.data
-
-		if (paginatedData.value.length === 0 && currentPage.value > 1) {
-			currentPage.value--
-		}
+		currentPage.value = 1
 	} catch (err) {
-		error.value = 'Failed to load families. Please try again.'
-		console.error('Error fetching families:', err)
+		error.value = 'Failed to load accounts. Please try again.'
+		console.error('Error fetching accounts:', err)
 	} finally {
 		isLoading.value = false
 	}
@@ -110,14 +131,30 @@ onMounted(() => {
 				</button>
 			</div>
 
-			<div class="z-0">
-				<div class="flex relative">
+			<div class="flex flex-col sm:flex-row gap-3">
+				<!-- Search -->
+				<div class="relative flex-1">
 					<i class="bx bx-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
 					<input
 							v-model="searchQuery"
+							@input="currentPage = 1"
 							type="text"
 							placeholder="Search by username..."
 							class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors">
+				</div>
+
+				<!-- Role Filter -->
+				<div class="relative w-full sm:w-64">
+					<i class="bx bx-user-circle absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+					<select
+							v-model="selectedRole"
+							@change="currentPage = 1"
+							class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg bg-white text-gray-600 focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors appearance-none cursor-pointer">
+						<option value="">All Roles</option>
+						<option value="Administrator">Administrator</option>
+						<option value="Staff">Staff</option>
+					</select>
+					<i class="bx bx-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
 				</div>
 			</div>
 
