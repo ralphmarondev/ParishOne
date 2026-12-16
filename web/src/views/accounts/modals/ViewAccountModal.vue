@@ -158,7 +158,7 @@ watch(() => [props.visible, props.id] as const,
 						</div>
 						<div v-if="isLoading" class="py-10 text-center text-gray-500 min-h-20">
 							<i class="bx bx-loader-alt text-4xl animate-spin"></i>
-							<p>Loading family details...</p>
+							<p>Loading account details...</p>
 						</div>
 						<div v-if="!isLoading" class="space-y-3 sm:space-y-4">
 							<div class="grid grid-cols-1 gap-3 sm:gap-4">
