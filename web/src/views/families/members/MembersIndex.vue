@@ -48,7 +48,9 @@ const filteredMember = computed(() => {
 	if (searchQuery.value.trim()) {
 		const query = searchQuery.value.toLowerCase().trim()
 		filtered = filtered.filter(item => {
-			item.firstName.toLowerCase().includes(query)
+			return `${item.firstName} ${item.lastName}`
+					.toLowerCase()
+					.includes(query)
 		})
 	}
 
@@ -81,11 +83,33 @@ async function fetchData() {
 
 	try {
 		const response = await axiosInstance.get(`member/family/${familyId}/`)
-		members.value = response.data
 
-		if (paginatedData.value.length === 0 && currentPage.value > 1) {
-			currentPage.value--
+		const relationshipOrder: Record<string, number> = {
+			Self: 1,
+			Spouse: 2,
+			Child: 3
 		}
+
+		members.value = [...response.data].sort((a: Member, b: Member) => {
+			const orderA = relationshipOrder[a.relationshipToHead] ?? 4
+			const orderB = relationshipOrder[b.relationshipToHead] ?? 4
+
+			// Sort by relationship first
+			if (orderA !== orderB) {
+				return orderA - orderB
+			}
+
+			// Sort children by birthday (oldest first)
+			if (a.relationshipToHead === 'Child' &&
+					b.relationshipToHead === 'Child') {
+				return new Date(a.dateOfBirth).getTime() -
+						new Date(b.dateOfBirth).getTime()
+			}
+
+			return 0
+		})
+
+		currentPage.value = 1
 	} catch (err) {
 		error.value = 'Failed to load members. Please try again.'
 		console.error('Error fetching members:', err)
@@ -154,7 +178,7 @@ onMounted(() => {
 					<input
 							v-model="searchQuery"
 							type="text"
-							placeholder="Search by name..."
+							placeholder="Search by member name..."
 							class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors">
 				</div>
 			</div>
