@@ -71,15 +71,15 @@ function validateForm() {
 	if (!family.blockNumber.trim()) {
 		errors.value.family.blockNumber = 'Block number is required.'
 	}
-
+	if (!family.householdNumber.trim()) {
+		errors.value.family.householdNumber = 'Household number is required.'
+	}
 	if (!family.barangay.trim()) {
 		errors.value.family.barangay = 'Please select a barangay.'
 	}
-
 	if (!family.city.trim()) {
 		errors.value.family.city = 'City is required.'
 	}
-
 	if (!family.province.trim()) {
 		errors.value.family.province = 'Province is required.'
 	}
