@@ -6,6 +6,7 @@ import type {Account} from '@/types/accounts.ts'
 import NewAccountModal from '@/views/accounts/modals/NewAccountModal.vue'
 import ViewAccountModal from '@/views/accounts/modals/ViewAccountModal.vue'
 import DeleteAccountModal from '@/views/accounts/modals/DeleteAccountModal.vue'
+import UpdateAccountModal from '@/views/accounts/modals/UpdateAccountModal.vue'
 
 const accounts = ref<Account[]>([])
 const isLoading = ref(false)
@@ -258,6 +259,11 @@ onMounted(() => {
 		<ViewAccountModal
 				:id="selectedAccountId"
 				v-model:visible="showViewAccountDialog" />
+
+		<UpdateAccountModal
+				:id="selectedAccountId"
+				v-model:visible="showUpdateAccountDialog"
+				@success="fetchAccounts" />
 
 		<DeleteAccountModal
 				:id="selectedAccountId"
