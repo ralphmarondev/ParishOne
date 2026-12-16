@@ -23,19 +23,6 @@ const searchQuery = ref('')
 const currentPage = ref(1)
 const itemsPerPage = ref(10)
 
-const filteredFamilies = computed(() => {
-	let filtered = families.value
-
-	if (searchQuery.value.trim()) {
-		const query = searchQuery.value.toLowerCase().trim()
-		filtered = filtered.filter(item => {
-			item.name.toLowerCase().includes(query)
-		})
-	}
-
-	return filtered
-})
-
 const paginatedData = computed(() => {
 	const start = (currentPage.value - 1) * itemsPerPage.value
 	const end = start + itemsPerPage.value
@@ -89,6 +76,38 @@ const goToPage = (page: number) => {
 	}
 }
 
+const selectedBarangay = ref('')
+
+const barangays = computed(() => {
+	return [...new Set(
+			families.value
+					.map(family => family.barangay?.trim())
+					.filter((barangay): barangay is string => !!barangay)
+	)].sort()
+})
+
+const filteredFamilies = computed(() => {
+	let filtered = families.value
+
+	// Search by family name
+	if (searchQuery.value.trim()) {
+		const query = searchQuery.value.toLowerCase().trim()
+
+		filtered = filtered.filter(item =>
+				item.name.toLowerCase().includes(query)
+		)
+	}
+
+	// Filter by barangay
+	if (selectedBarangay.value) {
+		filtered = filtered.filter(item =>
+				item.barangay?.trim() === selectedBarangay.value
+		)
+	}
+
+	return filtered
+})
+
 onMounted(() => {
 	fetchFamilies()
 })
@@ -110,14 +129,34 @@ onMounted(() => {
 				</button>
 			</div>
 
-			<div class="z-0">
-				<div class="flex relative">
+			<div class="flex flex-col sm:flex-row gap-3">
+				<!-- Search -->
+				<div class="relative flex-1">
 					<i class="bx bx-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
 					<input
 							v-model="searchQuery"
+							@input="currentPage = 1"
 							type="text"
-							placeholder="Search by name..."
+							placeholder="Search by family name..."
 							class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors">
+				</div>
+
+				<!-- Barangay Filter -->
+				<div class="relative w-full sm:w-64">
+					<i class="bx bx-map absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+					<select
+							v-model="selectedBarangay"
+							@change="currentPage = 1"
+							class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg bg-white text-gray-600 focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors appearance-none cursor-pointer">
+						<option value="">All Barangays</option>
+						<option
+								v-for="barangay in barangays"
+								:key="barangay"
+								:value="barangay">
+							{{ barangay }}
+						</option>
+					</select>
+					<i class="bx bx-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
 				</div>
 			</div>
 
