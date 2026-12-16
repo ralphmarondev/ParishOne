@@ -38,11 +38,12 @@ const fetchFamilies = async () => {
 	error.value = null
 	try {
 		const response = await axiosInstance.get('family/')
-		families.value = response.data
-
-		if (paginatedData.value.length === 0 && currentPage.value > 1) {
-			currentPage.value--
-		}
+		families.value = [...response.data].sort((a: Family, b: Family) =>
+				a.name.localeCompare(b.name, undefined, {
+					sensitivity: 'base'
+				})
+		)
+		currentPage.value = 1
 	} catch (err) {
 		error.value = 'Failed to load families. Please try again.'
 		console.error('Error fetching families:', err)
@@ -87,14 +88,15 @@ const barangays = computed(() => {
 })
 
 const filteredFamilies = computed(() => {
-	let filtered = families.value
+	let filtered = [...families.value]
 
-	// Search by family name
+	// Search by code or family name
 	if (searchQuery.value.trim()) {
 		const query = searchQuery.value.toLowerCase().trim()
 
 		filtered = filtered.filter(item =>
-				item.name.toLowerCase().includes(query)
+				item.code?.toLowerCase().includes(query) ||
+				item.name?.toLowerCase().includes(query)
 		)
 	}
 
@@ -137,7 +139,7 @@ onMounted(() => {
 							v-model="searchQuery"
 							@input="currentPage = 1"
 							type="text"
-							placeholder="Search by family name..."
+							placeholder="Search by code or family name..."
 							class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors">
 				</div>
 
@@ -202,7 +204,8 @@ onMounted(() => {
 								{{ family.barangay }}
 							</td>
 							<td class="px-4 py-3">
-								{{ family.landline }}
+								<span v-if="family.landline">{{ family.landline }}</span>
+								<span v-else>N/A</span>
 							</td>
 							<td class="px-4 py-3">
 								{{ family.householdNumber }}
