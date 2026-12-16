@@ -90,6 +90,16 @@ async function deleteMember() {
 	}
 }
 
+function formatDate(date: string) {
+	if (!date) return ''
+
+	return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric'
+	})
+}
+
 watch(() => [props.visible, props.id] as const,
 		([visible]) => {
 			if (visible) {
@@ -223,7 +233,7 @@ watch(() => [props.visible, props.id] as const,
 										Date of Birth
 									</label>
 									<input
-											v-model="memberForm.dateOfBirth"
+											:value="formatDate(memberForm.dateOfBirth)"
 											type="text"
 											placeholder="e.g., 2003-08-04"
 											class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors"

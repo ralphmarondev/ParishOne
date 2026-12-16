@@ -118,6 +118,16 @@ async function fetchData() {
 	}
 }
 
+function formatDate(date: string) {
+	if (!date) return ''
+
+	return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric'
+	})
+}
+
 const handleView = (member: Member) => {
 	selectedMemberId.value = member.id
 	showViewMemberDialog.value = true
@@ -222,7 +232,7 @@ onMounted(() => {
 								{{ member.phoneNumber }}
 							</td>
 							<td class="px-4 py-3">
-								{{ member.dateOfBirth }}
+								{{ formatDate(member.dateOfBirth) }}
 							</td>
 							<td class="px-4 py-3">
 								<span v-if="member.relationshipToHead === 'Self'">Head</span>
