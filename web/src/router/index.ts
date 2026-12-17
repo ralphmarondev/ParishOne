@@ -1,6 +1,7 @@
 import {createRouter, createWebHashHistory} from 'vue-router'
 import {useAuthStore} from '@/stores/auth.ts'
 import {familiesRoutes} from '@/router/families.ts'
+import {useLayoutStore} from '@/stores/layout.ts'
 
 const router = createRouter({
 	history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -73,6 +74,7 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to, _, next) => {
+	const layoutStore = useLayoutStore()
 	const authStore = useAuthStore()
 	authStore.loadTokens()
 
@@ -90,6 +92,10 @@ router.beforeEach(async (to, _, next) => {
 
 	if (to.name === 'login' && authStore.account) {
 		return next({name: 'dashboard'})
+	}
+
+	if (to.meta.title) {
+		layoutStore.setCurrentPage(to.meta.title as string)
 	}
 
 	document.title = `${to.meta.title ?? 'Welcome'} | Parish One`
