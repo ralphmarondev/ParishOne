@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import {computed, onMounted} from 'vue'
+import {computed, onMounted, ref} from 'vue'
 import {useAuthStore} from '@/stores/auth.ts'
+import axiosInstance from '@/axiosInstance.ts'
 import MainLayout from '@/layouts/MainLayout.vue'
 
 import type {ChartData, ChartOptions} from 'chart.js'
@@ -28,19 +29,63 @@ ChartJS.register(
 		Filler
 )
 
+interface MonthlyReport {
+	month: string
+	count: number
+}
+
+interface RecentActivity {
+	title: string
+	description: string
+	date: string
+	generatedBy: string | null
+	type: 'FAMILY' | 'MEMBER' | 'CERTIFICATE'
+}
+
+interface DashboardReport {
+	totalFamilies: number
+	totalMembers: number
+	totalCertificates: number
+	monthlyFamilyRegistrations: MonthlyReport[]
+	monthlyCertificates: MonthlyReport[]
+	recentActivities: RecentActivity[]
+}
+
 const authStore = useAuthStore()
 
-onMounted(() => {
-	console.log(`Username: ${authStore.account?.username}`)
-})
+const username = computed(
+		() => authStore.account?.username ?? 'Administrator'
+)
 
-const username = computed(() => authStore.account?.username ?? 'Administrator')
+const report = ref<DashboardReport | null>(null)
+const isLoading = ref(true)
+const errorMessage = ref('')
+
+const fetchDashboardReport = async () => {
+	isLoading.value = true
+	errorMessage.value = ''
+
+	try {
+		const response = await axiosInstance.get<DashboardReport>(
+				'report/dashboard/'
+		)
+
+		report.value = response.data
+	} catch (error) {
+		console.error('Failed to fetch dashboard report:', error)
+		errorMessage.value = 'Unable to load dashboard reports. Please try again.'
+	} finally {
+		isLoading.value = false
+	}
+}
+
+onMounted(fetchDashboardReport)
 
 // Overview statistics
-const statistics = [
+const statistics = computed(() => [
 	{
 		title: 'Total Families',
-		value: '1,250',
+		value: report.value?.totalFamilies ?? 0,
 		description: 'Registered families',
 		icon: 'bx bx-home',
 		color: 'text-emerald-600',
@@ -48,7 +93,7 @@ const statistics = [
 	},
 	{
 		title: 'Total Members',
-		value: '3,840',
+		value: report.value?.totalMembers ?? 0,
 		description: 'Registered individuals',
 		icon: 'bx bx-group',
 		color: 'text-blue-600',
@@ -56,25 +101,25 @@ const statistics = [
 	},
 	{
 		title: 'Certificates Generated',
-		value: '328',
+		value: report.value?.totalCertificates ?? 0,
 		description: 'Total certificates generated',
 		icon: 'bx bx-file',
 		color: 'text-purple-600',
 		background: 'bg-purple-50'
 	}
-]
+])
 
 // Monthly family registrations
-const familyChartData: ChartData<'line'> = {
-	labels: [
-		'January', 'February', 'March', 'April',
-		'May', 'June', 'July', 'August',
-		'September', 'October', 'November', 'December'
-	],
+const familyChartData = computed<ChartData<'line'>>(() => ({
+	labels: report.value?.monthlyFamilyRegistrations.map(
+			item => item.month
+	) ?? [],
 	datasets: [
 		{
 			label: 'New Families',
-			data: [12, 19, 15, 28, 23, 34, 30, 41, 36, 48, 43, 52],
+			data: report.value?.monthlyFamilyRegistrations.map(
+					item => item.count
+			) ?? [],
 			borderColor: '#059669',
 			backgroundColor: 'rgba(5, 150, 105, 0.10)',
 			fill: true,
@@ -83,7 +128,7 @@ const familyChartData: ChartData<'line'> = {
 			pointHoverRadius: 6
 		}
 	]
-}
+}))
 
 const familyChartOptions: ChartOptions<'line'> = {
 	responsive: true,
@@ -112,22 +157,22 @@ const familyChartOptions: ChartOptions<'line'> = {
 }
 
 // Monthly certificates generated
-const certificateChartData: ChartData<'bar'> = {
-	labels: [
-		'January', 'February', 'March', 'April',
-		'May', 'June', 'July', 'August',
-		'September', 'October', 'November', 'December'
-	],
+const certificateChartData = computed<ChartData<'bar'>>(() => ({
+	labels: report.value?.monthlyCertificates.map(
+			item => item.month
+	) ?? [],
 	datasets: [
 		{
 			label: 'Certificates',
-			data: [18, 24, 15, 32, 27, 40, 35, 48, 38, 55, 46, 62],
+			data: report.value?.monthlyCertificates.map(
+					item => item.count
+			) ?? [],
 			backgroundColor: '#6366f1',
 			borderRadius: 5,
 			maxBarThickness: 30
 		}
 	]
-}
+}))
 
 const certificateChartOptions: ChartOptions<'bar'> = {
 	responsive: true,
@@ -156,81 +201,92 @@ const certificateChartOptions: ChartOptions<'bar'> = {
 }
 
 // Recent activities
-const recentActivities = [
-	{
-		title: 'New family registered',
-		description: 'Dela Cruz Family',
-		date: 'Today, 9:30 AM',
-		icon: 'bx bx-home',
-		color: 'text-emerald-600',
-		background: 'bg-emerald-50'
-	},
-	{
-		title: 'Certificate generated',
-		description: 'Baptismal Certificate',
-		date: 'Today, 8:45 AM',
-		icon: 'bx bx-file',
-		color: 'text-purple-600',
-		background: 'bg-purple-50'
-	},
-	{
-		title: 'New member added',
-		description: 'Juan Dela Cruz',
-		date: 'Yesterday, 3:20 PM',
-		icon: 'bx bx-user-plus',
-		color: 'text-blue-600',
-		background: 'bg-blue-50'
-	},
-	{
-		title: 'Certificate generated',
-		description: 'Marriage Certificate',
-		date: 'Yesterday, 10:15 AM',
-		icon: 'bx bx-file',
-		color: 'text-purple-600',
-		background: 'bg-purple-50'
-	},
-	{
-		title: 'New family registered',
-		description: 'Santos Family',
-		date: 'December 14, 2026',
-		icon: 'bx bx-home',
-		color: 'text-emerald-600',
-		background: 'bg-emerald-50'
+const recentActivities = computed(
+		() => report.value?.recentActivities ?? []
+)
+
+const getActivityStyle = (type: RecentActivity['type']) => {
+	switch (type) {
+		case 'FAMILY':
+			return {
+				icon: 'bx bx-home',
+				color: 'text-emerald-600',
+				background: 'bg-emerald-50'
+			}
+		case 'MEMBER':
+			return {
+				icon: 'bx bx-user-plus',
+				color: 'text-blue-600',
+				background: 'bg-blue-50'
+			}
+		case 'CERTIFICATE':
+			return {
+				icon: 'bx bx-file',
+				color: 'text-purple-600',
+				background: 'bg-purple-50'
+			}
 	}
-]
+}
+
+const formatDate = (date: string) => {
+	return new Date(date).toLocaleString('en-PH', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric',
+		hour: 'numeric',
+		minute: '2-digit'
+	})
+}
 </script>
 
 <template>
 	<MainLayout>
 		<div class="space-y-4">
 			<div>
-				<h2 class="text-2xl font-bold text-gray-800">Dashboard</h2>
-				<p class="text-sm text-gray-500 mt-1">
+				<h2 class="text-2xl font-bold text-gray-800">
+					Dashboard
+				</h2>
+				<p class="mt-1 text-sm text-gray-500">
 					Welcome back, {{ username }}. Here's an overview of your parish records.
 				</p>
 			</div>
 
+			<!-- Error -->
+			<div
+					v-if="errorMessage"
+					class="flex items-center justify-between rounded-lg border border-red-200 bg-red-50 px-4 py-3">
+				<p class="text-sm text-red-600">
+					{{ errorMessage }}
+				</p>
+				<button
+						@click="fetchDashboardReport"
+						class="text-sm font-medium text-red-700 hover:text-red-800">
+					Retry
+				</button>
+			</div>
+
 			<!-- Statistics -->
 			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-				<div v-for="stat in statistics"
-				     :key="stat.title"
-				     class="rounded-xl border border-gray-200 bg-white p-5">
+				<div
+						v-for="stat in statistics"
+						:key="stat.title"
+						class="rounded-xl border border-gray-200 bg-white p-5">
 					<div class="flex items-center justify-between">
 						<div>
 							<p class="text-sm font-medium text-gray-500">
 								{{ stat.title }}
 							</p>
 							<h2 class="mt-2 text-3xl font-semibold text-gray-800">
-								{{ stat.value }}
+								{{ isLoading ? '—' : stat.value.toLocaleString() }}
 							</h2>
 							<p class="mt-2 text-xs text-gray-400">
 								{{ stat.description }}
 							</p>
 						</div>
-
-						<div class="flex h-12 w-12 items-center justify-center rounded-xl"
-						     :class="stat.background">
-							<i :class="[stat.icon, stat.color]" class="text-2xl"></i>
+						<div
+								class="flex h-12 w-12 items-center justify-center rounded-xl"
+								:class="stat.background">
+							<i :class="[stat.icon, stat.color]" class="text-2xl" />
 						</div>
 					</div>
 				</div>
@@ -249,8 +305,13 @@ const recentActivities = [
 						</p>
 					</div>
 
-					<div class="h-72">
+					<div class="flex h-72 items-center justify-center">
+            <span v-if="isLoading"
+                  class="text-sm text-gray-400">
+              Loading chart...
+            </span>
 						<Line
+								v-else-if="report"
 								:data="familyChartData"
 								:options="familyChartOptions"
 						/>
@@ -268,8 +329,14 @@ const recentActivities = [
 						</p>
 					</div>
 
-					<div class="h-72">
+					<div class="flex h-72 items-center justify-center">
+            <span v-if="isLoading"
+                  class="text-sm text-gray-400">
+              Loading chart...
+            </span>
+
 						<Bar
+								v-else-if="report"
 								:data="certificateChartData"
 								:options="certificateChartOptions"
 						/>
@@ -289,16 +356,27 @@ const recentActivities = [
 				</div>
 
 				<div class="divide-y divide-gray-100">
-					<div
-							v-for="(activity, index) in recentActivities"
-							:key="index"
-							class="flex items-center gap-4 px-5 py-4">
-						<div
-								class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-								:class="activity.background">
-							<i :class="[activity.icon, activity.color]"
-							   class="text-xl"
-							/>
+					<!-- Loading -->
+					<div v-if="isLoading"
+					     class="px-5 py-8 text-center text-sm text-gray-400">
+						Loading recent activities...
+					</div>
+
+					<!-- Empty -->
+					<div v-else-if="recentActivities.length === 0"
+					     class="px-5 py-8 text-center text-sm text-gray-400">
+						No recent activities found.
+					</div>
+
+					<!-- Activities -->
+					<div v-else
+					     v-for="(activity, index) in recentActivities"
+					     :key="`${activity.type}-${activity.date}-${index}`"
+					     class="flex items-center gap-4 px-5 py-4">
+						<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
+						     :class="getActivityStyle(activity.type).background">
+							<i :class="[ getActivityStyle(activity.type).icon, getActivityStyle(activity.type).color ]"
+							   class="text-xl" />
 						</div>
 
 						<div class="min-w-0 flex-1">
@@ -308,10 +386,13 @@ const recentActivities = [
 							<p class="mt-1 text-xs text-gray-500">
 								{{ activity.description }}
 							</p>
+							<p v-if="activity.generatedBy"
+							   class="mt-1 text-xs text-gray-400">
+								Generated by {{ activity.generatedBy }}
+							</p>
 						</div>
-
-						<span class="shrink-0 text-xs text-gray-400">
-              {{ activity.date }}
+						<span class="shrink-0 text-right text-xs text-gray-400">
+              {{ formatDate(activity.date) }}
             </span>
 					</div>
 				</div>
