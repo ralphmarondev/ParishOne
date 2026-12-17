@@ -2,6 +2,7 @@
 import {computed, ref, watch} from 'vue'
 import Docxtemplater from 'docxtemplater'
 import PizZip from 'pizzip'
+import axiosInstance from '@/axiosInstance.ts'
 
 interface Props {
 	visible: boolean
@@ -221,6 +222,10 @@ async function generateCertificate() {
 			mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 		})
 
+		await axiosInstance.post('certificate-issuance/', {
+			certificateType: 'Confirmation'
+		})
+
 		const url = URL.createObjectURL(blob)
 		const link = document.createElement('a')
 
@@ -229,6 +234,7 @@ async function generateCertificate() {
 		link.click()
 
 		URL.revokeObjectURL(url)
+		emit('success')
 	} catch (err: unknown) {
 		const error = err as { response?: { data?: { message?: string } } }
 		generateError.value = error.response?.data?.message || 'Failed to generate confirmation certificate. Please try again.'
