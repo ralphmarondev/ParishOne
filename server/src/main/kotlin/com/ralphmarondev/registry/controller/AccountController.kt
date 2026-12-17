@@ -33,6 +33,13 @@ class AccountController(
         return ResponseEntity.ok(accountService.getById(id))
     }
 
+    @PutMapping("change-password/")
+    fun changePassword(
+        @RequestBody request: ChangePasswordRequest
+    ): ResponseEntity<ChangePasswordResponse> {
+        return ResponseEntity.ok(accountService.changePassword(request))
+    }
+
     @PutMapping("{id}/")
     fun update(
         @PathVariable("id") id: Long,

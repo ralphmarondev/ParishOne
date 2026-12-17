@@ -24,3 +24,12 @@ data class RegisterResponse(
     val username: String,
     val role: String
 )
+
+data class ChangePasswordRequest(
+    val currentPassword: String,
+    val newPassword: String
+)
+
+data class ChangePasswordResponse(
+    val message: String
+)

@@ -2,10 +2,7 @@ package com.ralphmarondev.registry.service
 
 import com.ralphmarondev.registry.config.CurrentUserProvider
 import com.ralphmarondev.registry.config.JwtService
-import com.ralphmarondev.registry.dto.LoginRequest
-import com.ralphmarondev.registry.dto.LoginResponse
-import com.ralphmarondev.registry.dto.RegisterRequest
-import com.ralphmarondev.registry.dto.RegisterResponse
+import com.ralphmarondev.registry.dto.*
 import com.ralphmarondev.registry.entity.Account
 import com.ralphmarondev.registry.exception.InvalidCredentialsException
 import com.ralphmarondev.registry.exception.PasswordEncodingException
@@ -123,5 +120,33 @@ class AccountService(
             updateDate = LocalDateTime.now()
         )
         return accountRepository.save(deletedAccount).toResponse()
+    }
+
+    fun changePassword(request: ChangePasswordRequest): ChangePasswordResponse {
+        val accountId = currentUserProvider.getCurrentUserId()
+        val account = accountRepository.findById(accountId)
+            .filter { !it.isDeleted }
+            .orElseThrow {
+                ResourceNotFoundException("Account not found.")
+            }
+
+        if (!passwordEncoder.matches(request.currentPassword, account.password)) {
+            throw InvalidCredentialsException("Current password is incorrect.")
+        }
+
+        if (passwordEncoder.matches(request.newPassword, account.password)) {
+            throw IllegalArgumentException("New password must be different from your current password.")
+        }
+
+        val updatedPassword = passwordEncoder.encode(request.newPassword)
+            ?: throw PasswordEncodingException("Failed to encode password.")
+        val updatedAccount = account.copy(
+            password = updatedPassword,
+            updateDate = LocalDateTime.now()
+        )
+        accountRepository.save(updatedAccount)
+        return ChangePasswordResponse(
+            message = "Password updated successfully."
+        )
     }
 }
