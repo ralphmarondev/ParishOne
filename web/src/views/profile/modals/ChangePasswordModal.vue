@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import {computed, ref, watch} from 'vue'
+import {useAuthStore} from '@/stores/auth.ts'
+import axiosInstance from '@/axiosInstance.ts'
 
 interface Props {
 	visible: boolean
@@ -17,6 +19,8 @@ const emit = defineEmits<{
 	(e: 'update:visible', value: boolean): void
 	(e: 'success'): void
 }>()
+
+const authStore = useAuthStore()
 
 const passwordForm = ref<ChangePassword>({
 	currentPassword: '',
@@ -46,6 +50,7 @@ const resetForm = (): void => {
 		newPassword: '',
 		confirmPassword: ''
 	}
+	errors.value.passwordForm = {}
 	updateError.value = null
 }
 
@@ -54,7 +59,25 @@ function validateForm() {
 	const form = passwordForm.value
 
 	if (!form.currentPassword.trim()) {
-		errors.value.passwordForm.name = 'Current password is required.'
+		errors.value.passwordForm.currentPassword = 'Current password is required.'
+	}
+
+	if (!form.newPassword.trim()) {
+		errors.value.passwordForm.newPassword = 'New password is required.'
+	}
+
+	if (!form.confirmPassword.trim()) {
+		errors.value.passwordForm.confirmPassword = 'Please confirm your new password.'
+	} else if (form.newPassword !== form.confirmPassword) {
+		errors.value.passwordForm.confirmPassword = 'Passwords do not match.'
+	}
+
+	if (
+			form.currentPassword &&
+			form.newPassword &&
+			form.currentPassword === form.newPassword
+	) {
+		errors.value.passwordForm.newPassword = 'New password must be different from your current password.'
 	}
 
 	return Object.keys(errors.value.passwordForm).length === 0
@@ -69,7 +92,13 @@ async function updatePassword() {
 	updateError.value = null
 
 	try {
-
+		await axiosInstance.put('account/change-password/', {
+			currentPassword: passwordForm.value.currentPassword,
+			newPassword: passwordForm.value.newPassword
+		})
+		emit('success')
+		dialogVisible.value = false
+		resetForm()
 	} catch (err: unknown) {
 		const error = err as { response?: { data?: { message?: string } } }
 		updateError.value = error.response?.data?.message || 'Failed to update password. Please try again.'
@@ -201,6 +230,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 
 							<button
 									type="submit"
+									:disabled="isUpdating"
 									class="px-6 sm:px-8 py-2 text-xs sm:text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1">
 								<i v-if="isUpdating" class="bx bx-loader-alt animate-spin"></i>
 								<span>{{ isUpdating ? 'Updating...' : 'Update' }}</span>
