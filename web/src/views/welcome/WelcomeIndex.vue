@@ -56,16 +56,18 @@
 		</main>
 
 		<footer class="bg-white/50 backdrop-blur-sm border-t border-emerald-100/50">
-			<div class="container mx-auto px-6">
-				<div class="max-w-6xl mx-auto py-6 text-center text-sm text-gray-500">
-					© 2026
-					<a href="https://github.com/ralphmarondev"
+			<div class="container max-w-6xl mx-auto p-6 text-center text-sm text-gray-500">
+				<div>
+					Developed and maintained by
+					<a href="https://ralphmarondev.github.io"
 					   target="_blank"
 					   rel="noopener noreferrer"
 					   class="text-emerald-600 font-medium hover:text-emerald-700 transition-colors">
-						ralphmarondev
+						Ralph Maron Eda
 					</a>
-					. All Rights Reserved.
+				</div>
+				<div class="mt-2">
+					© 2026 Parish One. All Rights Reserved.
 				</div>
 			</div>
 		</footer>
