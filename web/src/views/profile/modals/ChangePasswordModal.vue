@@ -38,6 +38,7 @@ const errors = ref<Errors>({
 
 const isUpdating = ref<boolean>(false)
 const updateError = ref<string | null>(null)
+const showPassword = ref(false)
 
 const dialogVisible = computed({
 	get: (): boolean => props.visible,
@@ -171,13 +172,21 @@ watch(() => props.visible, (newVal: boolean): void => {
 									<label class="block text-sm font-medium text-gray-700 mb-1">
 										Current Password <span class="text-red-500">*</span>
 									</label>
-									<input
-											v-model="passwordForm.currentPassword"
-											type="password"
-											placeholder="Enter current password"
-											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.passwordForm.currentPassword ? 'border-red-500' : 'border-gray-300'"
-											required>
+									<div class="relative">
+										<input
+												v-model="passwordForm.currentPassword"
+												:type="showPassword ? 'text' : 'password'"
+												placeholder="Enter current password"
+												class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
+												:class="errors.passwordForm.currentPassword ? 'border-red-500' : 'border-gray-300'"
+												required>
+										<button
+												type="button"
+												@click="showPassword = !showPassword"
+												class="absolute inset-y-0 right-4 flex items-center text-gray-500 hover:text-emerald-600 text-xl">
+											<i :class="showPassword ? 'bx bx-show' : 'bx bx-hide'" />
+										</button>
+									</div>
 									<p v-if="errors.passwordForm.currentPassword" class="mt-1 text-xs text-red-500">
 										{{ errors.passwordForm.currentPassword }}
 									</p>
@@ -187,13 +196,21 @@ watch(() => props.visible, (newVal: boolean): void => {
 									<label class="block text-sm font-medium text-gray-700 mb-1">
 										New Password <span class="text-red-500">*</span>
 									</label>
-									<input
-											v-model="passwordForm.newPassword"
-											type="password"
-											placeholder="Enter new password"
-											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.passwordForm.newPassword ? 'border-red-500' : 'border-gray-300'"
-											required>
+									<div class="relative">
+										<input
+												v-model="passwordForm.newPassword"
+												:type="showPassword ? 'text' : 'password'"
+												placeholder="Enter new password"
+												class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
+												:class="errors.passwordForm.newPassword ? 'border-red-500' : 'border-gray-300'"
+												required>
+										<button
+												type="button"
+												@click="showPassword = !showPassword"
+												class="absolute inset-y-0 right-4 flex items-center text-gray-500 hover:text-emerald-600 text-xl">
+											<i :class="showPassword ? 'bx bx-show' : 'bx bx-hide'" />
+										</button>
+									</div>
 									<p v-if="errors.passwordForm.newPassword" class="mt-1 text-xs text-red-500">
 										{{ errors.passwordForm.newPassword }}
 									</p>
@@ -203,13 +220,21 @@ watch(() => props.visible, (newVal: boolean): void => {
 									<label class="block text-sm font-medium text-gray-700 mb-1">
 										Confirm Password <span class="text-red-500">*</span>
 									</label>
-									<input
-											v-model="passwordForm.confirmPassword"
-											type="password"
-											placeholder="Confirm new password"
-											class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
-											:class="errors.passwordForm.confirmPassword ? 'border-red-500' : 'border-gray-300'"
-											required>
+									<div class="relative">
+										<input
+												v-model="passwordForm.confirmPassword"
+												:type="showPassword ? 'text' : 'password'"
+												placeholder="Confirm new password"
+												class="w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-colors"
+												:class="errors.passwordForm.confirmPassword ? 'border-red-500' : 'border-gray-300'"
+												required>
+										<button
+												type="button"
+												@click="showPassword = !showPassword"
+												class="absolute inset-y-0 right-4 flex items-center text-gray-500 hover:text-emerald-600 text-xl">
+											<i :class="showPassword ? 'bx bx-show' : 'bx bx-hide'" />
+										</button>
+									</div>
 									<p v-if="errors.passwordForm.confirmPassword" class="mt-1 text-xs text-red-500">
 										{{ errors.passwordForm.confirmPassword }}
 									</p>

@@ -1,2 +1,7 @@
 @import "tailwindcss";
 @import "boxicons/css/boxicons.min.css";
+
+/* Remove custom icon on microsoft edge */
+input::-ms-reveal {
+    display: none;
+}

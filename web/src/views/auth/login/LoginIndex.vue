@@ -8,6 +8,7 @@ const username = ref('')
 const password = ref('')
 const errorMessage = ref('')
 const isLoggingIn = ref(false)
+const showPassword = ref(false)
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -79,12 +80,21 @@ async function login() {
 								Password
 							</label>
 						</div>
-						<input
-								v-model="password"
-								type="password"
-								placeholder="Password"
-								class="w-full px-4 py-2.5 bg-emerald-50/50 border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all duration-200"
-								required>
+						<div class="relative">
+							<input
+									v-model="password"
+									:type="showPassword ? 'text' : 'password'"
+									placeholder="Password"
+									class="w-full px-4 pr-10 py-2.5 bg-emerald-50/50 border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all duration-200"
+									required>
+							<button
+									type="button"
+									@click="showPassword = !showPassword"
+									class="absolute inset-y-0 right-4 flex items-center text-gray-500 hover:text-emerald-600 text-xl">
+								<i :class="showPassword ? 'bx bx-show' : 'bx bx-hide'" />
+							</button>
+						</div>
+
 					</div>
 					<button
 							type="submit"
