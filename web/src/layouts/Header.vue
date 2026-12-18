@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import {computed, onMounted, onUnmounted, ref} from 'vue'
-import {useRouter} from 'vue-router'
 import {useAuthStore} from '@/stores/auth'
 import {useLayoutStore} from '@/stores/layout.ts'
 
-const router = useRouter()
 const authStore = useAuthStore()
 const layoutStore = useLayoutStore()
 
@@ -32,11 +30,6 @@ function navigateToProfile() {
 	closeDropdown()
 }
 
-function navigateToSettings() {
-	layoutStore.setCurrentPage('Settings')
-	closeDropdown()
-}
-
 const toggleDropdown = () => {
 	isDropdownOpen.value = !isDropdownOpen.value
 }
@@ -51,11 +44,6 @@ const handleClickOutside = (event: MouseEvent) => {
 	if (!target.closest('.relative')) {
 		closeDropdown()
 	}
-}
-
-const handleLogout = async () => {
-	authStore.logout()
-	await router.push({name: 'login'})
 }
 
 onMounted(() => {
@@ -125,7 +113,7 @@ onUnmounted(() => {
 					</RouterLink>
 					<hr class="my-1 border-emerald-100">
 					<button
-							@click="handleLogout"
+							@click="authStore.logout"
 							class="flex items-center gap-2 w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition">
 						<i class="bx bx-log-out text-lg"></i>
 						Logout

@@ -2,6 +2,7 @@ import {computed, ref} from 'vue'
 import {defineStore} from 'pinia'
 import type {Account} from '@/types/accounts'
 import axiosInstance from '@/axiosInstance.ts'
+import router from '@/router'
 
 export const useAuthStore = defineStore('auth-store', () => {
 	const accessToken = ref<string | null>(null)
@@ -37,7 +38,7 @@ export const useAuthStore = defineStore('auth-store', () => {
 		const accountId = localStorage.getItem('account_id')
 
 		if (!accountId || !accessToken.value) {
-			logout()
+			await logout()
 			return
 		}
 		try {
@@ -46,11 +47,11 @@ export const useAuthStore = defineStore('auth-store', () => {
 			account.value = data
 		} catch (error) {
 			console.error('Failed to load account:', error)
-			logout()
+			await logout()
 		}
 	}
 
-	function logout() {
+	async function logout() {
 		accessToken.value = null
 		refreshToken.value = null
 		account.value = null
@@ -58,6 +59,8 @@ export const useAuthStore = defineStore('auth-store', () => {
 		localStorage.removeItem('access_token')
 		localStorage.removeItem('refresh_token')
 		localStorage.removeItem('account_id')
+
+		await router.replace({name: 'login'})
 	}
 
 	return {
