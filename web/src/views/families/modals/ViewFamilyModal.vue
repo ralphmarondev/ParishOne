@@ -34,6 +34,7 @@ const barangayNames: Record<string, string> = {
 	Atok: 'Atok',
 	Bagutong: 'Bagutong',
 	Balasi: 'Balasi',
+	Balluyan: 'Balluyan',
 	Malayugan: 'Malayugan',
 	Mallig: 'Mallig',
 	MalubibitNorte: 'Malubibit Norte',
@@ -41,6 +42,7 @@ const barangayNames: Record<string, string> = {
 	PoblacionEast: 'Poblacion East',
 	PoblacionWest: 'Poblacion West',
 	SanJose: 'San Jose',
+	SantaMaria: 'Santa Maria',
 	Tamalunog: 'Tamalunog',
 	UpperAtok: 'Upper Atok'
 }
@@ -199,7 +201,7 @@ watch(() => [props.visible, props.id] as const,
 										Barangay
 									</label>
 									<input
-											:value="[barangayNames[familyForm.barangay]]"
+											:value="barangayNames[familyForm.barangay]"
 											type="text"
 											placeholder="e.g., Malubibit Norte"
 											class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-200 transition-colors"

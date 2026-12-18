@@ -233,6 +233,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 										<option value="Atok">Atok</option>
 										<option value="Bagutong">Bagutong</option>
 										<option value="Balasi">Balasi</option>
+										<option value="Balluyan">Balluyan</option>
 										<option value="Malayugan">Malayugan</option>
 										<option value="Mallig">Mallig</option>
 										<option value="MalubibitNorte">Malubibit Norte</option>
@@ -240,6 +241,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 										<option value="PoblacionEast">Poblacion East</option>
 										<option value="PoblacionWest">Poblacion West</option>
 										<option value="SanJose">San Jose</option>
+										<option value="SantaMaria">Santa Maria</option>
 										<option value="Tamalunog">Tamalunog</option>
 										<option value="UpperAtok">Upper Atok</option>
 									</select>

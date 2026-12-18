@@ -17,6 +17,25 @@ const showViewFamilyDialog = ref(false)
 const showUpdateFamilyDialog = ref(false)
 const showDeleteFamilyDialog = ref(false)
 
+const barangayNames: Record<string, string> = {
+	Allig: 'Allig',
+	Anninipan: 'Anninipan',
+	Atok: 'Atok',
+	Bagutong: 'Bagutong',
+	Balasi: 'Balasi',
+	Balluyan: 'Balluyan',
+	Malayugan: 'Malayugan',
+	Mallig: 'Mallig',
+	MalubibitNorte: 'Malubibit Norte',
+	MalubibitSur: 'Malubibit Sur',
+	PoblacionEast: 'Poblacion East',
+	PoblacionWest: 'Poblacion West',
+	SanJose: 'San Jose',
+	SantaMaria: 'Santa Maria',
+	Tamalunog: 'Tamalunog',
+	UpperAtok: 'Upper Atok'
+}
+
 const selectedFamilyId = ref(0)
 const searchQuery = ref('')
 
@@ -155,7 +174,7 @@ onMounted(() => {
 								v-for="barangay in barangays"
 								:key="barangay"
 								:value="barangay">
-							{{ barangay }}
+							{{ barangayNames[barangay] }}
 						</option>
 					</select>
 					<i class="bx bx-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"></i>
@@ -201,7 +220,7 @@ onMounted(() => {
 								{{ family.name }}
 							</td>
 							<td class="px-4 py-3">
-								{{ family.barangay }}
+								{{ barangayNames[family.barangay] }}
 							</td>
 							<td class="px-4 py-3">
 								<span v-if="family.landline">{{ family.landline }}</span>
