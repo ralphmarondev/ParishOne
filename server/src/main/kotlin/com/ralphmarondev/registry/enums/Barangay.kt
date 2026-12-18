@@ -6,6 +6,7 @@ enum class Barangay {
     Atok,
     Bagutong,
     Balasi,
+    Balluyan,
     Malayugan,
     Mallig,
     MalubibitNorte,
@@ -13,6 +14,7 @@ enum class Barangay {
     PoblacionEast,
     PoblacionWest,
     SanJose,
+    SantaMaria,
     Tamalunog,
     UpperAtok
 }
