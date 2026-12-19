@@ -124,7 +124,7 @@ async function updateMember() {
 
 	try {
 		await axiosInstance.put(`member/${props.id}/`, {
-			familyId: props.id,
+			familyId: member.family,
 			firstName: member.firstName,
 			lastName: member.lastName,
 			middleName: member.middleName,
