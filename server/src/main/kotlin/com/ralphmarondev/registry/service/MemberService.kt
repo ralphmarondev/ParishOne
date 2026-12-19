@@ -73,12 +73,7 @@ class MemberService(
             .filter { !it.isDeleted }
             .orElseThrow { ResourceNotFoundException("Member with id $id not found.") }
 
-        val family = familyRepository.findById(request.familyId)
-            .filter { !it.isDeleted }
-            .orElseThrow { ResourceNotFoundException("Family not found.") }
-
         val updated = existing.copy(
-            family = family,
             firstName = request.firstName,
             middleName = request.middleName,
             lastName = request.lastName,
