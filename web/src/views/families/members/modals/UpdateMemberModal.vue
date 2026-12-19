@@ -220,7 +220,7 @@ watch(() => props.visible, (newVal: boolean): void => {
 
 				<div class="md:hidden flex items-center justify-between px-3 py-2 border-b border-gray-200 shrink-0">
 					<h4 class="text-sm font-semibold text-gray-800">
-						Update Family
+						Update Member
 					</h4>
 					<button
 							type="button"
