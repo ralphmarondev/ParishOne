@@ -2,6 +2,7 @@ import {createRouter, createWebHashHistory} from 'vue-router'
 import {useAuthStore} from '@/stores/auth.ts'
 import {familiesRoutes} from '@/router/families.ts'
 import {useLayoutStore} from '@/stores/layout.ts'
+import {reportsRoutes} from '@/router/reports.ts'
 
 const router = createRouter({
 	history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -31,12 +32,7 @@ const router = createRouter({
 			component: () => import('@/views/certificates/CertificatesIndex.vue'),
 			meta: {requiresAuth: true, title: 'Certificates'}
 		},
-		{
-			path: '/reports',
-			name: 'reports',
-			component: () => import('@/views/reports/ReportsIndex.vue'),
-			meta: {requiresAuth: true, title: 'Reports'}
-		},
+		...reportsRoutes,
 		{
 			path: '/accounts',
 			name: 'accounts',
