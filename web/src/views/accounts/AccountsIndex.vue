@@ -121,7 +121,7 @@ onMounted(() => {
 			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 				<div>
 					<h2 class="text-2xl font-bold text-gray-800">Account Management</h2>
-					<p class="text-sm text-gray-500 mt-1">Manage all registered accounts in the system.</p>
+					<p class="text-lg text-gray-500 mt-1">Manage all registered accounts in the system.</p>
 				</div>
 				<button
 						@click="handleAddNew"

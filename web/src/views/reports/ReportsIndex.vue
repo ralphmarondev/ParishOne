@@ -100,7 +100,7 @@ onMounted(() => {
 		<div class="space-y-6">
 			<div>
 				<h2 class="text-2xl font-bold text-gray-800">Reports</h2>
-				<p class="text-sm text-gray-500 mt-1">
+				<p class="text-lg text-gray-500 mt-1">
 					View and generate parish sacramental reports.
 				</p>
 			</div>
@@ -111,7 +111,7 @@ onMounted(() => {
 						class="bg-white rounded-lg border border-emerald-100 shadow-sm p-5 text-left hover:shadow-md hover:border-emerald-300 transition-all">
 					<div class="flex items-center justify-between">
 						<div>
-							<p class="text-sm font-medium text-gray-500">
+							<p class="text-lg font-medium text-gray-500">
 								Baptismal Records
 							</p>
 							<h3 class="text-3xl font-bold text-gray-800 mt-2">
@@ -131,7 +131,7 @@ onMounted(() => {
 						class="bg-white rounded-lg border border-emerald-100 shadow-sm p-5 text-left hover:shadow-md hover:border-emerald-300 transition-all">
 					<div class="flex items-center justify-between">
 						<div>
-							<p class="text-sm font-medium text-gray-500">
+							<p class="text-lg font-medium text-gray-500">
 								Confirmation Records
 							</p>
 							<h3 class="text-3xl font-bold text-gray-800 mt-2">
@@ -155,7 +155,7 @@ onMounted(() => {
 					<h3 class="text-xl font-bold text-gray-800">
 						Parish Members
 					</h3>
-					<p class="text-sm text-gray-500 mt-1">
+					<p class="text-lg text-gray-500 mt-1">
 						Browse the registered members of the parish.
 					</p>
 				</div>

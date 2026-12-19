@@ -246,7 +246,7 @@ const formatDate = (date: string) => {
 				<h2 class="text-2xl font-bold text-gray-800">
 					Dashboard
 				</h2>
-				<p class="mt-1 text-sm text-gray-500">
+				<p class="mt-1 text-lg text-gray-500">
 					Welcome back, {{ username }}. Here's an overview of your parish records.
 				</p>
 			</div>
@@ -273,13 +273,13 @@ const formatDate = (date: string) => {
 						class="rounded-xl border border-gray-200 bg-white p-5">
 					<div class="flex items-center justify-between">
 						<div>
-							<p class="text-sm font-medium text-gray-500">
+							<p class="text-lg font-medium text-gray-500">
 								{{ stat.title }}
 							</p>
 							<h2 class="mt-2 text-3xl font-semibold text-gray-800">
 								{{ isLoading ? '—' : stat.value.toLocaleString() }}
 							</h2>
-							<p class="mt-2 text-xs text-gray-400">
+							<p class="mt-2 text-sm text-gray-400">
 								{{ stat.description }}
 							</p>
 						</div>
@@ -297,7 +297,7 @@ const formatDate = (date: string) => {
 				<!-- Family Registrations -->
 				<div class="rounded-xl border border-gray-200 bg-white p-5">
 					<div class="mb-5">
-						<h2 class="font-semibold text-gray-800">
+						<h2 class="text-lg font-semibold text-gray-800">
 							Family Registrations
 						</h2>
 						<p class="mt-1 text-sm text-gray-500">
@@ -321,7 +321,7 @@ const formatDate = (date: string) => {
 				<!-- Certificates Generated -->
 				<div class="rounded-xl border border-gray-200 bg-white p-5">
 					<div class="mb-5">
-						<h2 class="font-semibold text-gray-800">
+						<h2 class="text-lg font-semibold text-gray-800">
 							Certificates Generated
 						</h2>
 						<p class="mt-1 text-sm text-gray-500">
@@ -347,7 +347,7 @@ const formatDate = (date: string) => {
 			<!-- Recent Activities -->
 			<div class="rounded-xl border border-gray-200 bg-white">
 				<div class="border-b border-gray-100 px-5 py-4">
-					<h2 class="font-semibold text-gray-800">
+					<h2 class="text-lg font-semibold text-gray-800">
 						Recent Activities
 					</h2>
 					<p class="mt-1 text-sm text-gray-500">

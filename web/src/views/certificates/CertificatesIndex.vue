@@ -40,7 +40,7 @@ const certificates = [
 				<h2 class="text-2xl font-bold text-gray-800">
 					Certificate Generation
 				</h2>
-				<p class="text-sm text-gray-500 mt-1">
+				<p class="text-lg text-gray-500 mt-1">
 					Generate official parish certificates for baptism, confirmation, and marriage.
 				</p>
 			</div>
