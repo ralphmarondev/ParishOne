@@ -67,7 +67,7 @@
 					</a>
 				</div>
 				<div class="mt-2">
-					© 2026 Parish One. All Rights Reserved.
+					&copy; {{ new Date().getFullYear() }} Parish One. All Rights Reserved.
 				</div>
 			</div>
 		</footer>
