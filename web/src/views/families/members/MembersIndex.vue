@@ -161,11 +161,9 @@ onMounted(() => {
 		<div class="space-y-4">
 			<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 				<div>
-					<h2 class="text-2xl font-bold text-gray-800">Members Management</h2>
+					<h2 class="text-2xl font-bold text-gray-800">{{ family.name }} Family</h2>
 					<p class="text-lg text-gray-500 mt-1">
-						Manage
-						<span class="bg-emerald-200 font-mono py-1 px-2 rounded">{{ family.name }}</span>
-						family members.
+						Manage and view family members.
 					</p>
 				</div>
 				<button
